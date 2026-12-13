@@ -4,6 +4,7 @@ import UIKit
 struct ContentView: View {
     @Environment(CookerModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
+    @State private var showWiFiSetup = false
 
     var body: some View {
         AdaptiveContainer { size in
@@ -16,6 +17,11 @@ struct ContentView: View {
         .onChange(of: scenePhase) { _, newPhase in
             model.setSceneActive(newPhase == .active)
         }
+        .sheet(isPresented: $showWiFiSetup) {
+            WiFiSetupView {
+                model.rescan()
+            }
+        }
     }
 
     @ViewBuilder
@@ -25,11 +31,11 @@ struct ContentView: View {
         } else {
             switch model.phase {
             case .searching:
-                SearchingView()
+                SearchingView(onSetUpWiFi: { showWiFiSetup = true })
             case .notFound:
-                NotFoundView(isWide: isWide)
+                NotFoundView(isWide: isWide, onSetUpWiFi: { showWiFiSetup = true })
             case .connected, .unreachable:
-                MainScreen(isDemo: false, isWide: isWide)
+                MainScreen(isDemo: false, isWide: isWide, onSetUpWiFi: { showWiFiSetup = true })
             }
         }
     }
@@ -51,6 +57,8 @@ struct AdaptiveContainer<Content: View>: View {
 }
 
 struct SearchingView: View {
+    let onSetUpWiFi: () -> Void
+
     var body: some View {
         VStack(spacing: 16) {
             ProgressView()
@@ -61,6 +69,11 @@ struct SearchingView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
+            Button("Set up cooker Wi-Fi") {
+                onSetUpWiFi()
+            }
+            .buttonStyle(.bordered)
+            .padding(.top, 8)
         }
         .padding()
         .frame(maxWidth: 440)
@@ -72,6 +85,7 @@ struct NotFoundView: View {
     @Environment(CookerModel.self) private var model
     @State private var manualAddress = ""
     let isWide: Bool
+    let onSetUpWiFi: () -> Void
 
     var body: some View {
         ScrollView {
@@ -87,6 +101,7 @@ struct NotFoundView: View {
                     TipRow(text: "Make sure the cooker is plugged in and switched on.")
                     TipRow(text: "Join the same home Wi-Fi network as the cooker.")
                     TipRow(text: "Allow Local Network access for Slow Cooker in Settings.")
+                    TipRow(text: "If the cooker's Wi-Fi light is flashing amber, set up its Wi-Fi.")
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
@@ -118,6 +133,11 @@ struct NotFoundView: View {
 
                 Button("Search again") {
                     model.rescan()
+                }
+                .buttonStyle(.bordered)
+
+                Button("Set up cooker Wi-Fi") {
+                    onSetUpWiFi()
                 }
                 .buttonStyle(.bordered)
 

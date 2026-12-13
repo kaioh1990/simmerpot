@@ -8,6 +8,12 @@ struct MainScreen: View {
     @Environment(CookerModel.self) private var model
     let isDemo: Bool
     let isWide: Bool
+    var onSetUpWiFi: () -> Void = {}
+
+    /// True while the phone is on the cooker's own setup network.
+    private var isOnSetupNetwork: Bool {
+        !isDemo && model.endpoint?.host == WiFiSetupProtocol.setupHost
+    }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -20,6 +26,11 @@ struct MainScreen: View {
                     .buttonStyle(.bordered)
                     .controlSize(.small)
                 }
+            }
+
+            if isOnSetupNetwork || (!isDemo && model.phase == .unreachable) {
+                Button("Set up cooker Wi-Fi", action: onSetUpWiFi)
+                    .buttonStyle(.bordered)
             }
 
             if isWide {

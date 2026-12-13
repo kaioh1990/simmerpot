@@ -41,6 +41,8 @@ python3 tools/fake_cooker.py
 python3 tools/fake_cooker.py --port 49152 --fail-reads --ignore-sets --slow 0.5
 python3 tools/fake_cooker.py --fault-sets
 python3 tools/fake_cooker.py --drop-set-replies
+python3 tools/fake_cooker.py --setup-mode
+python3 tools/fake_cooker.py --setup-mode --setup-format lengths
 ```
 
 Flags:
@@ -53,6 +55,19 @@ Flags:
 - `--drop-set-replies` — apply `SetCrockpotState`, then close the connection
   with no reply (simulates a lost reply).
 - `--slow N` — sleep `N` seconds before each response.
+- `--setup-mode` — also serve the Wi-Fi setup actions at
+  `/upnp/control/WiFiSetup1` and `/upnp/control/metainfo1` (`GetApList`,
+  `GetMetaInfo`, `ConnectHomeNetwork`, `GetNetworkStatus`, `CloseSetup`), so the
+  "Set up cooker Wi-Fi" sheet can be exercised against the real HTTP path.
+- `--setup-format lengths|plain|either` — whether `ConnectHomeNetwork` requires,
+  forbids, or accepts the two hex length bytes on the encrypted password
+  (default `either`). The only password the fake accepts is `test-password-1`;
+  it decrypts the password with `openssl` and only logs "password correct" or
+  "password wrong", never the password.
+
+To use setup mode from the simulator, run the fake with `--setup-mode`, then
+launch the app with the environment variable `SLOWCOOKER_SETUP_HOST=127.0.0.1`
+and tap "Set up cooker Wi-Fi".
 
 Every request is logged to stdout. The simulator shares the Mac's loopback, so
 in the app, on the "No slow cooker found" screen, type `127.0.0.1` into the
