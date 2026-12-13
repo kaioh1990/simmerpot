@@ -31,3 +31,10 @@ Recovered from the old app and cross-checked with pywemo (MIT). Untested on the 
 - Password: device key = first 6 of MAC + serial + last 6 of MAC. Salt = its first 8 characters, IV = its first 16, AES key = MD5(device key + salt). AES-128-CBC, PKCS7, Base64.
 - CONFLICT: pywemo appends two hex bytes (Base64 length, password length). The old app does that only for firmware numbers below 2319. We try with, then without.
 - This protects the password only weakly: the setup network is open and the key inputs are readable on it.
+
+## Confirmed on the real cooker (2026-12-13)
+
+- Wi-Fi setup through the app worked. Firmware `WeMo_WW_2.00.11423.PVT-OWRT-Jarden`. Which password format it accepted wasn't recorded.
+- `setup.xml` on port 49153, device type `urn:Belkin:device:crockpot:1`.
+- `GetCrockpotState` while off: `mode` 0, `time` 0, `cookedTime` 0, plus a `timeStamp` field. `binaryState` in `setup.xml` was 1 at the time, so don't use it as on/off.
+- Not tested yet: any set command, mode change with a timer running, timer end.
