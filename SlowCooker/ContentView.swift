@@ -1,0 +1,172 @@
+import SwiftUI
+import UIKit
+
+struct ContentView: View {
+    @Environment(CookerModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some View {
+        AdaptiveContainer { size, _ in
+            let isWide = size.width >= 700
+            rootContent(isWide: isWide)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .task { model.start() }
+        .onAppear { model.setSceneActive(true) }
+        .onChange(of: scenePhase) { _, newPhase in
+            model.setSceneActive(newPhase == .active)
+        }
+    }
+
+    @ViewBuilder
+    private func rootContent(isWide: Bool) -> some View {
+        if model.isDemo {
+            MainScreen(isDemo: true, isWide: isWide)
+        } else {
+            switch model.phase {
+            case .searching:
+                SearchingView()
+            case .notFound:
+                NotFoundView(isWide: isWide)
+            case .connected, .unreachable:
+                MainScreen(isDemo: false, isWide: isWide)
+            }
+        }
+    }
+}
+
+/// Lays out from the actual container size, respecting every safe-area inset
+/// (including an asymmetric trailing inset on the folded Duo). Never consults
+/// UIScreen, the device model, orientation, or idiom.
+struct AdaptiveContainer<Content: View>: View {
+    @ViewBuilder let content: (CGSize, EdgeInsets) -> Content
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack {
+                Color(.systemGroupedBackground)
+                content(proxy.size, proxy.safeAreaInsets)
+                    .padding(.top, proxy.safeAreaInsets.top)
+                    .padding(.leading, proxy.safeAreaInsets.leading)
+                    .padding(.trailing, proxy.safeAreaInsets.trailing)
+                    .padding(.bottom, proxy.safeAreaInsets.bottom)
+            }
+        }
+        .ignoresSafeArea()
+    }
+}
+
+struct SearchingView: View {
+    var body: some View {
+        VStack(spacing: 16) {
+            ProgressView()
+                .controlSize(.large)
+            Text("Looking for your slow cooker…")
+                .font(.headline)
+            Text("Checking your saved cooker, then scanning your home Wi-Fi.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+        }
+        .padding()
+        .frame(maxWidth: 440)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+struct NotFoundView: View {
+    @Environment(CookerModel.self) private var model
+    @State private var manualAddress = ""
+    let isWide: Bool
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                Image(systemName: "frying.pan")
+                    .font(.system(size: 44))
+                    .foregroundStyle(.secondary)
+
+                Text("No slow cooker found")
+                    .font(.title2.bold())
+
+                VStack(alignment: .leading, spacing: 10) {
+                    TipRow(text: "Make sure the cooker is plugged in and switched on.")
+                    TipRow(text: "Join the same home Wi-Fi network as the cooker.")
+                    TipRow(text: "Allow Local Network access for Slow Cooker in Settings.")
+                }
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Enter the cooker's address")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    HStack(spacing: 8) {
+                        TextField("192.168.1.42", text: $manualAddress)
+                            .textFieldStyle(.roundedBorder)
+                            .keyboardType(.numbersAndPunctuation)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .submitLabel(.go)
+                            .onSubmit { connect() }
+                        Button("Connect") {
+                            connect()
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(manualAddress.trimmingCharacters(in: .whitespaces).isEmpty)
+                    }
+
+                    if let error = model.errorText, !error.isEmpty {
+                        Text(error)
+                            .font(.footnote)
+                            .foregroundStyle(.red)
+                            .multilineTextAlignment(.center)
+                    }
+                }
+
+                Button("Search again") {
+                    model.rescan()
+                }
+                .buttonStyle(.bordered)
+
+                Button("Try demo") {
+                    model.enterDemo()
+                }
+                .buttonStyle(.bordered)
+            }
+            .padding()
+            .frame(maxWidth: 520)
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    private func connect() {
+        let address = manualAddress
+        Task { _ = await model.connectManual(address: address) }
+    }
+}
+
+private struct TipRow: View {
+    let text: String
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: "checkmark.circle")
+                .foregroundStyle(.secondary)
+            Text(text)
+                .font(.subheadline)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+struct DemoBanner: View {
+    var body: some View {
+        Label("Demo – not a real cooker", systemImage: "flask")
+            .font(.subheadline.bold())
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 10)
+            .padding(.horizontal, 12)
+            .background(Color.orange.opacity(0.22), in: RoundedRectangle(cornerRadius: 12))
+            .foregroundStyle(.orange)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
