@@ -58,6 +58,16 @@ final class CookerModel {
     /// stays available while this is true even if the connection looks lost.
     var hasKnownCooker: Bool { isDemo || endpoint != nil }
 
+    /// True while a home cooker is still remembered on this phone, even if it
+    /// isn't currently reachable.
+    var hasSavedCooker: Bool { discovery.savedEndpoint() != nil }
+
+    /// True while the app is talking to a cooker on its own open setup network
+    /// (not demo mode, and the endpoint is the cooker's fixed setup address).
+    var isDirectConnection: Bool {
+        !isDemo && endpoint?.host == WiFiSetupProtocol.setupHost
+    }
+
     var isStale: Bool { phase == .unreachable && !isDemo }
 
     /// Whether starting a heat mode needs a confirmation dialog first.
@@ -106,7 +116,7 @@ final class CookerModel {
                 self.applyDiscoveryResult(found)
             } else {
                 self.isSearchingAgain = false
-                self.searchAgainMessage = "No cooker found."
+                self.searchAgainMessage = String(localized: "No cooker found.")
                 self.restartPollingIfNeeded()
             }
         }
@@ -145,6 +155,18 @@ final class CookerModel {
                 }
             }
 
+            // On launch, if the saved home cooker didn't answer, the phone may
+            // be on the cooker's own setup network. Try the fixed setup address
+            // once (short timeout) before walking the surrounding /24.
+            if useSaved {
+                if let direct = await self.discovery.probeSetupHost() {
+                    guard generation == self.discoveryGeneration, !Task.isCancelled else { return }
+                    self.applyDiscoveryResult(direct)
+                    return
+                }
+            }
+
+            guard generation == self.discoveryGeneration, !Task.isCancelled else { return }
             let found = await self.discovery.scan()
             guard generation == self.discoveryGeneration, !Task.isCancelled else { return }
             if let found {
@@ -176,7 +198,7 @@ final class CookerModel {
 
     func connectManual(address: String) async -> Bool {
         guard let (host, port) = CookerDiscovery.parseManualAddress(address) else {
-            errorText = "Enter a local IPv4 address such as 192.168.1.42."
+            errorText = String(localized: "Enter a local IPv4 address such as 192.168.1.42.")
             return false
         }
 
@@ -214,9 +236,74 @@ final class CookerModel {
         }
 
         guard generation == discoveryGeneration, !Task.isCancelled else { return false }
-        errorText = "No Belkin Crock-Pot answered at \(host)."
+        errorText = String(localized: "No Belkin Crock-Pot answered at \(host).")
         phase = .notFound
         return false
+    }
+
+    /// Connects straight to a cooker on its own open setup network, with no
+    /// home router. Uses the same generation and cancellation guards as
+    /// `connectManual` so a late result is never applied after demo mode or a
+    /// newer command. A direct endpoint is never persisted, so the saved home
+    /// cooker is not overwritten.
+    func connectDirect() async -> Bool {
+        discoveryGeneration += 1
+        let generation = discoveryGeneration
+        discoveryTask?.cancel()
+        discoveryTask = nil
+        isSearchingAgain = false
+        searchAgainMessage = nil
+        errorText = nil
+        // Keep a known cooker, its state and its Off button until the direct
+        // one has actually answered.
+        let hadCooker = endpoint != nil || isDemo
+        if !hadCooker { phase = .searching }
+
+        let host = WiFiSetupProtocol.setupHost
+        for candidatePort in CookerDiscovery.ports {
+            let found = await discovery.probe(host: host, port: candidatePort)
+            guard generation == discoveryGeneration, !Task.isCancelled else { return false }
+            if let found {
+                pollTask?.cancel()
+                pollTask = nil
+                inFlightSetTask = nil
+                applyDiscoveryResult(found)
+                return true
+            }
+        }
+
+        if !hadCooker { phase = .notFound }
+        errorText = String(localized: "The cooker didn't answer. Check that this device is on the WeMo.SlowCooker network, then try again.")
+        return false
+    }
+
+    /// Clears the remembered cooker and returns to the "not found" screen
+    /// without touching the network: forgetting must never send anything to
+    /// the cooker, and an immediate rescan would simply re-find (and re-save)
+    /// the same cooker.
+    func forgetCooker() {
+        discovery.forget()
+
+        discoveryGeneration += 1
+        discoveryTask?.cancel()
+        discoveryTask = nil
+        pollTask?.cancel()
+        pollTask = nil
+        inFlightSetTask = nil
+        commandGeneration += 1
+
+        client = nil
+        clientIdentity &+= 1
+        endpoint = nil
+        isDemo = false
+        state = nil
+        lastReadDate = nil
+        pendingCommand = nil
+        errorText = nil
+        commandErrorText = nil
+        isSearchingAgain = false
+        searchAgainMessage = nil
+        phase = .notFound
     }
 
     func enterDemo() {
@@ -302,7 +389,7 @@ final class CookerModel {
         } catch {
             guard generation == commandGeneration, identity == clientIdentity, pendingCommand == nil else { return }
             if !isDemo {
-                errorText = "Couldn't read from the cooker."
+                errorText = String(localized: "Couldn't read from the cooker.")
                 if phase == .connected { phase = .unreachable }
             }
         }
@@ -436,14 +523,14 @@ final class CookerModel {
             // The reads succeeded but show something else: display that real
             // reading and say the change was not confirmed.
             if lastRead.mode == mode, let requestedTimer, (1...1425).contains(requestedTimer) {
-                commandErrorText = "The cooker is on \(lastRead.mode.displayName), but the timer wasn't confirmed. Please check it."
+                commandErrorText = String(localized: "The cooker is on \(lastRead.mode.displayName), but the timer wasn't confirmed. Please check it.")
             } else {
-                commandErrorText = "The cooker didn't confirm the change. Please check the cooker itself."
+                commandErrorText = String(localized: "The cooker didn't confirm the change. Please check the cooker itself.")
             }
         } else {
             // Every read failed: keep the old state and mark it "last known".
             if !isDemo { phase = .unreachable }
-            commandErrorText = "The cooker didn't confirm the change. Please check the cooker itself."
+            commandErrorText = String(localized: "The cooker didn't confirm the change. Please check the cooker itself.")
         }
     }
 

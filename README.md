@@ -9,6 +9,14 @@ your home Wi-Fi. The device protocol is documented in [PROTOCOL.md](PROTOCOL.md)
   choice is "No timer", or "Keep current timer" while a timer is running.
 - Finds the cooker by scanning the local /24, remembers it (UDN, name, host,
   port), and lets you type an IP address (optionally `:port`) by hand.
+- **Use without Wi-Fi** (direct connection): put the cooker on its own open
+  `WeMo.SlowCooker.xxx` network and control it with no router, for example
+  camping or in a car. A direct cooker is never saved over the home cooker.
+- A **Settings** screen (gear button) with the cooker's name and address,
+  "Forget this cooker", Wi-Fi setup, direct connection, demo mode, the Manual,
+  and About.
+- An in-app **Manual** with a searchable chapter list, and contextual
+  "Learn more" links from the not-found screen and the timer card.
 - Built-in **demo mode** that simulates a cooker in memory and never touches the
   network, plus a Python fake cooker for testing against the real HTTP path.
 
@@ -22,6 +30,39 @@ xcodebuild -project SlowCooker.xcodeproj -scheme SlowCooker \
 ```
 
 Open `SlowCooker.xcodeproj` in Xcode to run on a device or simulator.
+
+## Direct connection (no Wi-Fi)
+
+In setup mode the cooker runs its own open network (`WeMo.SlowCooker.xxx`) and
+answers at `10.22.22.1`. A phone on that network can control it with no router.
+
+- On launch, if the saved home cooker doesn't answer, the app tries the setup
+  address once (short timeout) before the /24 scan.
+- The not-found screen has a "Use without Wi-Fi" button with the steps and
+  warnings, and a Connect button.
+- While connected this way the main screen shows a "Direct connection" label.
+- A direct endpoint is never persisted, so it can't overwrite the saved home
+  cooker. If a direct cooker disappears, the usual "Last known" behaviour
+  applies (it may still be on).
+
+## Manual
+
+Chapters live in `SlowCooker/Manual/*.md`, one file per chapter with a numbered
+filename prefix. They are bundled and shown natively (no web view): a
+searchable chapter list with headings, paragraphs, numbered and bulleted
+lists, and `> Tip:` / `> Warning:` callouts. A small strict parser
+(`SlowCooker/Manual/ManualParser.swift`) rejects any line it doesn't know, so a
+typo in a chapter fails the tests.
+
+## Privacy & App Store
+
+- `PrivacyInfo.xcprivacy`: no tracking, no collected data, and UserDefaults
+  required-reason API `CA92.1` (the saved cooker endpoint).
+- `Localizable.xcstrings`: every user-visible string, English only.
+- `ITSAppUsesNonExemptEncryption` is intentionally **not** set. The Wi-Fi setup
+  path uses AES-128-CBC (with an MD5-derived key) to encrypt the Wi-Fi
+  password for the cooker. This is a decision for the owner to make in App
+  Store Connect, not something the app pre-declares.
 
 ## Test
 

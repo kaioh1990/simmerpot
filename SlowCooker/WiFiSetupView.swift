@@ -268,7 +268,7 @@ struct WiFiSetupView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    private func progressView(_ message: String) -> some View {
+    private func progressView(_ message: LocalizedStringKey) -> some View {
         VStack(spacing: 16) {
             ProgressView()
                 .controlSize(.large)
@@ -295,9 +295,9 @@ struct WiFiSetupView: View {
 
 extension WiFiSetupView {
     private static let steps = [
-        "Make sure the pot isn't heating, then unplug the cooker.",
-        "Hold its reset button while you plug it back in, and keep holding for 15 seconds.",
-        "In this iPhone's Settings, open Wi-Fi and join the network that starts with WeMo.SlowCooker. It has no password. If the iPhone says there's no internet, stay connected.",
-        "Come back here and tap Find cooker.",
+        String(localized: "Make sure the pot isn't heating, then unplug the cooker."),
+        String(localized: "Hold its reset button while you plug it back in, and keep holding for 15 seconds."),
+        String(localized: "In this iPhone's Settings, open Wi-Fi and join the network that starts with WeMo.SlowCooker. It has no password. If the iPhone says there's no internet, stay connected."),
+        String(localized: "Come back here and tap Find cooker."),
     ]
 }

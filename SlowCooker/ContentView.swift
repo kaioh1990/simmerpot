@@ -1,16 +1,37 @@
 import SwiftUI
 import UIKit
 
+/// Where the manual is being opened: the chapter list, or one chapter directly.
+enum ManualRoute: Equatable, Identifiable {
+    case list
+    case chapter(String)
+
+    var id: String { chapterID ?? "list" }
+
+    var chapterID: String? {
+        if case .chapter(let id) = self { return id }
+        return nil
+    }
+}
+
 struct ContentView: View {
     @Environment(CookerModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
+
     @State private var showWiFiSetup = false
+    @State private var showDirectConnection = false
+    @State private var showSettings = false
+    @State private var manualRoute: ManualRoute?
+
+    private static let manualChapters = ManualChapter.loadAll()
 
     var body: some View {
         AdaptiveContainer { size in
             let isWide = size.width >= 700
             rootContent(isWide: isWide)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    topBar
+                }
         }
         .task { model.start() }
         .onAppear { model.setSceneActive(true) }
@@ -18,24 +39,73 @@ struct ContentView: View {
             model.setSceneActive(newPhase == .active)
         }
         .sheet(isPresented: $showWiFiSetup) {
-            WiFiSetupView {
-                model.rescan()
+            WiFiSetupView { model.rescan() }
+        }
+        // Presented over the controls, not instead of them, so the choices made
+        // there survive and Off is one tap away.
+        .fullScreenCover(item: $manualRoute) { route in
+            AdaptiveContainer { size in
+                ManualScreen(
+                    chapters: Self.manualChapters,
+                    initialChapterID: route.chapterID,
+                    isWide: size.width >= 700,
+                    onClose: { manualRoute = nil }
+                )
             }
         }
+        .sheet(isPresented: $showDirectConnection) {
+            DirectConnectionView()
+        }
+        .sheet(isPresented: $showSettings) {
+            SettingsView(onOpenManual: {
+                showSettings = false
+                manualRoute = .list
+            })
+        }
+    }
+
+    /// The gear button. Placed with a safe-area inset so it never sits under
+    /// the status cluster on either screen of a foldable phone.
+    private var topBar: some View {
+        HStack {
+            Spacer()
+            Button {
+                showSettings = true
+            } label: {
+                Image(systemName: "gearshape")
+            }
+            .accessibilityLabel("Settings")
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 6)
     }
 
     @ViewBuilder
     private func rootContent(isWide: Bool) -> some View {
         if model.isDemo {
-            MainScreen(isDemo: true, isWide: isWide)
+            MainScreen(
+                isDemo: true,
+                isWide: isWide,
+                onLearnMoreTimer: { manualRoute = .chapter("04-the-timer") }
+            )
         } else {
             switch model.phase {
             case .searching:
                 SearchingView(onSetUpWiFi: { showWiFiSetup = true })
             case .notFound:
-                NotFoundView(isWide: isWide, onSetUpWiFi: { showWiFiSetup = true })
+                NotFoundView(
+                    isWide: isWide,
+                    onSetUpWiFi: { showWiFiSetup = true },
+                    onUseWithoutWiFi: { showDirectConnection = true },
+                    onOpenManual: { manualRoute = .chapter("06-if-it-cant-find-your-cooker") }
+                )
             case .connected, .unreachable:
-                MainScreen(isDemo: false, isWide: isWide, onSetUpWiFi: { showWiFiSetup = true })
+                MainScreen(
+                    isDemo: false,
+                    isWide: isWide,
+                    onSetUpWiFi: { showWiFiSetup = true },
+                    onLearnMoreTimer: { manualRoute = .chapter("04-the-timer") }
+                )
             }
         }
     }
@@ -86,6 +156,8 @@ struct NotFoundView: View {
     @State private var manualAddress = ""
     let isWide: Bool
     let onSetUpWiFi: () -> Void
+    let onUseWithoutWiFi: () -> Void
+    let onOpenManual: () -> Void
 
     var body: some View {
         ScrollView {
@@ -98,11 +170,18 @@ struct NotFoundView: View {
                     .font(.title2.bold())
 
                 VStack(alignment: .leading, spacing: 10) {
-                    TipRow(text: "Make sure the cooker is plugged in and switched on.")
+                    TipRow(text: "Make sure the cooker is plugged in.")
                     TipRow(text: "Join the same home Wi-Fi network as the cooker.")
                     TipRow(text: "Allow Local Network access for Slow Cooker in Settings.")
                     TipRow(text: "If the cooker's Wi-Fi light is flashing amber, set up its Wi-Fi.")
                 }
+
+                Button("Learn more") {
+                    onOpenManual()
+                }
+                .buttonStyle(.plain)
+                .font(.footnote)
+                .foregroundStyle(.tint)
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Enter the cooker's address")
@@ -136,6 +215,11 @@ struct NotFoundView: View {
                 }
                 .buttonStyle(.bordered)
 
+                Button("Use without Wi-Fi") {
+                    onUseWithoutWiFi()
+                }
+                .buttonStyle(.bordered)
+
                 Button("Set up cooker Wi-Fi") {
                     onSetUpWiFi()
                 }
@@ -159,7 +243,7 @@ struct NotFoundView: View {
 }
 
 private struct TipRow: View {
-    let text: String
+    let text: LocalizedStringKey
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {

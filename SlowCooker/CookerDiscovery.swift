@@ -15,9 +15,26 @@ struct CookerEndpoint: Equatable, Sendable, Codable {
 protocol CookerDiscovering: Sendable {
     func savedEndpoint() -> CookerEndpoint?
     func save(_ endpoint: CookerEndpoint)
+    func forget()
     func verify(_ endpoint: CookerEndpoint) async -> CookerEndpoint?
     func probe(host: String, port: Int) async -> CookerEndpoint?
+    func probeSetupHost() async -> CookerEndpoint?
     func scan() async -> CookerEndpoint?
+}
+
+extension CookerDiscovering {
+    /// Default: try each control port on the cooker's fixed setup address.
+    /// Scripted discoveries in tests rely on this fallback.
+    func probeSetupHost() async -> CookerEndpoint? {
+        for port in CookerDiscovery.ports {
+            if let endpoint = await probe(host: WiFiSetupProtocol.setupHost, port: port) {
+                return endpoint
+            }
+        }
+        return nil
+    }
+
+    func forget() {}
 }
 
 /// Finds a Crock-Pot on the local Wi-Fi without multicast/broadcast:
@@ -33,12 +50,22 @@ final class CookerDiscovery: CookerDiscovering, Sendable {
 
     func savedEndpoint() -> CookerEndpoint? {
         guard let data = UserDefaults.standard.data(forKey: savedEndpointKey) else { return nil }
-        return try? JSONDecoder().decode(CookerEndpoint.self, from: data)
+        guard let endpoint = try? JSONDecoder().decode(CookerEndpoint.self, from: data) else { return nil }
+        // A cooker on its own setup network is never the saved home cooker.
+        if endpoint.host == WiFiSetupProtocol.setupHost { return nil }
+        return endpoint
     }
 
     func save(_ endpoint: CookerEndpoint) {
+        // Never persist a direct (setup-network) endpoint: it must not
+        // overwrite the saved home cooker.
+        if endpoint.host == WiFiSetupProtocol.setupHost { return }
         guard let data = try? JSONEncoder().encode(endpoint) else { return }
         UserDefaults.standard.set(data, forKey: savedEndpointKey)
+    }
+
+    func forget() {
+        UserDefaults.standard.removeObject(forKey: savedEndpointKey)
     }
 
     // MARK: - Probing
@@ -64,6 +91,17 @@ final class CookerDiscovery: CookerDiscovering, Sendable {
     func probe(host: String, port: Int) async -> CookerEndpoint? {
         guard let info = await fetchSetup(host: host, port: port) else { return nil }
         return CookerEndpoint(host: host, port: port, udn: info.udn, name: info.friendlyName)
+    }
+
+    /// Tries the cooker's fixed setup address with a short timeout, so a launch
+    /// can check for a direct connection before spending time on a /24 scan.
+    func probeSetupHost() async -> CookerEndpoint? {
+        let host = WiFiSetupProtocol.setupHost
+        for port in Self.ports {
+            guard let info = await fetchSetup(host: host, port: port, timeout: 1.0) else { continue }
+            return CookerEndpoint(host: host, port: port, udn: info.udn, name: info.friendlyName)
+        }
+        return nil
     }
 
     // MARK: - Scan
@@ -118,14 +156,14 @@ final class CookerDiscovery: CookerDiscovering, Sendable {
 
     // MARK: - setup.xml
 
-    private func fetchSetup(host: String, port: Int) async -> CookerProtocol.SetupInfo? {
+    private func fetchSetup(host: String, port: Int, timeout: TimeInterval = 2) async -> CookerProtocol.SetupInfo? {
         guard let url = URL(string: "http://\(host):\(port)/setup.xml") else { return nil }
-        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 2)
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: timeout)
         request.httpMethod = "GET"
 
         let configuration = URLSessionConfiguration.ephemeral
-        configuration.timeoutIntervalForRequest = 2
-        configuration.timeoutIntervalForResource = 3
+        configuration.timeoutIntervalForRequest = timeout
+        configuration.timeoutIntervalForResource = timeout + 1
         configuration.urlCache = nil
         let session = URLSession(configuration: configuration)
 

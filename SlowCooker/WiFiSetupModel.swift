@@ -58,11 +58,11 @@ final class WiFiSetupModel {
                 self.client = client
                 self.networks = found
                 self.stage = .choosing(found)
-                if found.isEmpty { self.errorText = "The cooker didn't see any Wi-Fi networks. Move it closer to your router and refresh." }
+                if found.isEmpty { self.errorText = String(localized: "The cooker didn't see any Wi-Fi networks. Move it closer to your router and refresh.") }
             } catch {
                 guard generation == self.generation else { return }
                 self.stage = .instructions
-                self.errorText = "The cooker didn't answer. Check that this iPhone is on the WeMo.SlowCooker network, then try again."
+                self.errorText = String(localized: "The cooker didn't answer. Check that this iPhone is on the WeMo.SlowCooker network, then try again.")
             }
         }
     }
@@ -71,11 +71,11 @@ final class WiFiSetupModel {
     func join(_ network: AccessPoint, password: String) {
         guard case .choosing = stage, let client else { return }
         guard network.isSupported else {
-            errorText = "The cooker can't join \(network.ssid). It needs a 2.4 GHz network that uses WPA2."
+            errorText = String(localized: "The cooker can't join \(network.ssid). It needs a 2.4 GHz network that uses WPA2.")
             return
         }
         guard network.isOpen || WiFiSetupProtocol.isValidPassword(password) else {
-            errorText = "Wi-Fi passwords are 8 to 63 letters, numbers and symbols."
+            errorText = String(localized: "Wi-Fi passwords are 8 to 63 letters, numbers and symbols.")
             return
         }
         let generation = restart()
@@ -88,7 +88,7 @@ final class WiFiSetupModel {
                 self.stage = .joined(network.ssid)
             } else {
                 self.stage = .choosing(self.networks)
-                self.errorText = "The cooker couldn't join \(network.ssid). Check the password and try again."
+                self.errorText = String(localized: "The cooker couldn't join \(network.ssid). Check the password and try again.")
             }
         }
     }

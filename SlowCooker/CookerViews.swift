@@ -9,11 +9,7 @@ struct MainScreen: View {
     let isDemo: Bool
     let isWide: Bool
     var onSetUpWiFi: () -> Void = {}
-
-    /// True while the phone is on the cooker's own setup network.
-    private var isOnSetupNetwork: Bool {
-        !isDemo && model.endpoint?.host == WiFiSetupProtocol.setupHost
-    }
+    var onLearnMoreTimer: () -> Void = {}
 
     var body: some View {
         VStack(spacing: 16) {
@@ -28,7 +24,13 @@ struct MainScreen: View {
                 }
             }
 
-            if isOnSetupNetwork || (!isDemo && model.phase == .unreachable) {
+            if model.isDirectConnection {
+                Label("Direct connection", systemImage: "wifi")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+
+            if model.isDirectConnection || (!isDemo && model.phase == .unreachable) {
                 Button("Set up cooker Wi-Fi", action: onSetUpWiFi)
                     .buttonStyle(.bordered)
             }
@@ -41,7 +43,7 @@ struct MainScreen: View {
                     }
                     .defaultScrollAnchor(.center, for: .alignment)
                     ScrollView {
-                        ControlsView()
+                        ControlsView(onLearnMoreTimer: onLearnMoreTimer)
                             .frame(maxWidth: .infinity)
                     }
                     .defaultScrollAnchor(.center, for: .alignment)
@@ -52,7 +54,7 @@ struct MainScreen: View {
                     VStack(spacing: 20) {
                         StatusDialView()
                             .frame(maxWidth: 240)
-                        ControlsView()
+                        ControlsView(onLearnMoreTimer: onLearnMoreTimer)
                     }
                     .padding(.vertical, 8)
                 }
@@ -214,17 +216,17 @@ private struct Dial: View {
     }
 
     private var accessibilityText: String {
-        var parts: [String] = ["Mode \(state.mode.displayName)"]
+        var parts: [String] = [String(localized: "Mode \(state.mode.displayName)")]
         if let minutes = state.minutesLeft {
-            parts.append("\(Self.formatMinutes(minutes)) left")
+            parts.append(String(localized: "\(Self.formatMinutes(minutes)) left"))
             if let finishTime {
-                parts.append("finishes around \(finishTime)")
+                parts.append(String(localized: "finishes around \(finishTime)"))
             }
         } else {
-            parts.append("no timer")
+            parts.append(String(localized: "no timer"))
         }
         if stale {
-            parts.append("last known, the cooker may still be on")
+            parts.append(String(localized: "last known, the cooker may still be on"))
         }
         return parts.joined(separator: ", ")
     }
@@ -246,6 +248,7 @@ private struct Dial: View {
 
 struct ControlsView: View {
     @Environment(CookerModel.self) private var model
+    var onLearnMoreTimer: () -> Void = {}
     @State private var selectedTimerMinutes = 0
     @State private var pendingConfirmation: ConfirmationRequest?
     @State private var showConfirmation = false
@@ -269,7 +272,7 @@ struct ControlsView: View {
     }
 
     private var noTimerLabel: String {
-        model.state?.minutesLeft != nil ? "Keep current timer" : "No timer"
+        model.state?.minutesLeft != nil ? String(localized: "Keep current timer") : String(localized: "No timer")
     }
 
     var body: some View {
@@ -331,13 +334,13 @@ struct ControlsView: View {
 
     private var heatGrid: some View {
         HStack(spacing: 12) {
-            ModeButton(title: "Warm", systemImage: "thermometer.medium", color: .orange, isEnabled: canChangeMode) {
+            ModeButton(title: String(localized: "Warm"), systemImage: "thermometer.medium", color: .orange, isEnabled: canChangeMode) {
                 requestMode(.warm)
             }
-            ModeButton(title: "Low", systemImage: "thermometer.low", color: .teal, isEnabled: canChangeMode) {
+            ModeButton(title: String(localized: "Low"), systemImage: "thermometer.low", color: .teal, isEnabled: canChangeMode) {
                 requestMode(.low)
             }
-            ModeButton(title: "High", systemImage: "thermometer.high", color: .red, isEnabled: canChangeMode) {
+            ModeButton(title: String(localized: "High"), systemImage: "thermometer.high", color: .red, isEnabled: canChangeMode) {
                 requestMode(.high)
             }
         }
@@ -371,6 +374,13 @@ struct ControlsView: View {
             Text("Set timer applies to the current heat mode. What happens when the timer ends is up to the cooker.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+
+            Button("Learn more") {
+                onLearnMoreTimer()
+            }
+            .buttonStyle(.plain)
+            .font(.footnote)
+            .foregroundStyle(.tint)
         }
         .padding()
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
@@ -425,15 +435,15 @@ struct ControlsView: View {
     }
 
     private var confirmationTitle: String {
-        guard let request = pendingConfirmation else { return "Start cooking?" }
-        return "Start \(request.mode.displayName)?"
+        guard let request = pendingConfirmation else { return String(localized: "Start cooking?") }
+        return String(localized: "Start \(request.mode.displayName)?")
     }
 
     private func confirmationMessage(for request: ConfirmationRequest) -> String {
         if let minutes = request.timerMinutes {
-            return "The cooker will start on \(request.mode.displayName) for \(Dial.formatMinutes(minutes))."
+            return String(localized: "The cooker will start on \(request.mode.displayName) for \(Dial.formatMinutes(minutes)).")
         }
-        return "The cooker will start on \(request.mode.displayName) with no timer."
+        return String(localized: "The cooker will start on \(request.mode.displayName) with no timer.")
     }
 }
 
@@ -466,7 +476,7 @@ private struct ModeButton: View {
         }
         .buttonStyle(.plain)
         .disabled(!isEnabled)
-        .accessibilityLabel("\(title) mode")
-        .accessibilityHint("Sets the cooker to \(title)")
+        .accessibilityLabel(String(localized: "\(title) mode"))
+        .accessibilityHint(String(localized: "Sets the cooker to \(title)"))
     }
 }

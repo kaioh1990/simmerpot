@@ -1,0 +1,1096 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ left" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ left"
+          }
+        }
+      }
+    },
+    "%@ mode" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mode"
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
+          }
+        }
+      }
+    },
+    "Address" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address"
+          }
+        }
+      }
+    },
+    "Allow Local Network access for Slow Cooker in Settings." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Local Network access for Slow Cooker in Settings."
+          }
+        }
+      }
+    },
+    "An independent app. Not affiliated with or endorsed by Belkin, Wemo, Crock-Pot or their owners. Those names belong to their owners and are used only to say what the app works with." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An independent app. Not affiliated with or endorsed by Belkin, Wemo, Crock-Pot or their owners. Those names belong to their owners and are used only to say what the app works with."
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Checking your saved cooker, then scanning your home Wi-Fi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking your saved cooker, then scanning your home Wi-Fi."
+          }
+        }
+      }
+    },
+    "Choose a chapter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a chapter"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Come back here and tap Connect." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come back here and tap Connect."
+          }
+        }
+      }
+    },
+    "Come back here and tap Find cooker." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come back here and tap Find cooker."
+          }
+        }
+      }
+    },
+    "Connect" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect"
+          }
+        }
+      }
+    },
+    "Connect cooker" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect cooker"
+          }
+        }
+      }
+    },
+    "Connect to Wi-Fi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect to Wi-Fi"
+          }
+        }
+      }
+    },
+    "Connecting the cooker to %@…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecting the cooker to %@…"
+          }
+        }
+      }
+    },
+    "Connection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connection"
+          }
+        }
+      }
+    },
+    "Cook timer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cook timer"
+          }
+        }
+      }
+    },
+    "Cooker" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooker"
+          }
+        }
+      }
+    },
+    "Couldn't read from the cooker." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't read from the cooker."
+          }
+        }
+      }
+    },
+    "Demo mode" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo mode"
+          }
+        }
+      }
+    },
+    "Demo – not a real cooker" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo – not a real cooker"
+          }
+        }
+      }
+    },
+    "Direct connection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direct connection"
+          }
+        }
+      }
+    },
+    "Dismiss error" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dismiss error"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "Enter a local IPv4 address such as 192.168.1.42." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a local IPv4 address such as 192.168.1.42."
+          }
+        }
+      }
+    },
+    "Enter the cooker's address" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the cooker's address"
+          }
+        }
+      }
+    },
+    "Exit demo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exit demo"
+          }
+        }
+      }
+    },
+    "Find cooker" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find cooker"
+          }
+        }
+      }
+    },
+    "Find my cooker" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find my cooker"
+          }
+        }
+      }
+    },
+    "Finishes around %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finishes around %@"
+          }
+        }
+      }
+    },
+    "Forget" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forget"
+          }
+        }
+      }
+    },
+    "Forget this cooker" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forget this cooker"
+          }
+        }
+      }
+    },
+    "Forget this cooker?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forget this cooker?"
+          }
+        }
+      }
+    },
+    "Hide password" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide password"
+          }
+        }
+      }
+    },
+    "High" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High"
+          }
+        }
+      }
+    },
+    "Hold its reset button while you plug it back in, and keep holding for 15 seconds." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold its reset button while you plug it back in, and keep holding for 15 seconds."
+          }
+        }
+      }
+    },
+    "Hold the reset button while you plug it back in, and keep holding for 15 seconds, until the light flashes green and amber." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the reset button while you plug it back in, and keep holding for 15 seconds, until the light flashes green and amber."
+          }
+        }
+      }
+    },
+    "If the cooker's Wi-Fi light is flashing amber, set up its Wi-Fi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the cooker's Wi-Fi light is flashing amber, set up its Wi-Fi."
+          }
+        }
+      }
+    },
+    "In this iPhone's Settings, open Wi-Fi and join the network that starts with WeMo.SlowCooker. It has no password. If the iPhone says there's no internet, stay connected." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In this iPhone's Settings, open Wi-Fi and join the network that starts with WeMo.SlowCooker. It has no password. If the iPhone says there's no internet, stay connected."
+          }
+        }
+      }
+    },
+    "In this iPhone's Settings, switch Wi-Fi to %@, then come back and tap Find my cooker." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In this iPhone's Settings, switch Wi-Fi to %@, then come back and tap Find my cooker."
+          }
+        }
+      }
+    },
+    "Join the same home Wi-Fi network as the cooker." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Join the same home Wi-Fi network as the cooker."
+          }
+        }
+      }
+    },
+    "Keep current timer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep current timer"
+          }
+        }
+      }
+    },
+    "Last confirmed at %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last confirmed at %@"
+          }
+        }
+      }
+    },
+    "Last known" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last known"
+          }
+        }
+      }
+    },
+    "Learn more" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn more"
+          }
+        }
+      }
+    },
+    "Looking for the cooker…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking for the cooker…"
+          }
+        }
+      }
+    },
+    "Looking for your slow cooker…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking for your slow cooker…"
+          }
+        }
+      }
+    },
+    "Low" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low"
+          }
+        }
+      }
+    },
+    "Make sure the cooker is plugged in." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make sure the cooker is plugged in."
+          }
+        }
+      }
+    },
+    "Make sure the pot isn't heating, then unplug the cooker." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make sure the pot isn't heating, then unplug the cooker."
+          }
+        }
+      }
+    },
+    "Manual" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manual"
+          }
+        }
+      }
+    },
+    "Mode %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode %@"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Never leave a slow cooker running in a way that would be unsafe without this app. Phones, Wi-Fi and timers can fail." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Never leave a slow cooker running in a way that would be unsafe without this app. Phones, Wi-Fi and timers can fail."
+          }
+        }
+      }
+    },
+    "No Belkin Crock-Pot answered at %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Belkin Crock-Pot answered at %@."
+          }
+        }
+      }
+    },
+    "No cooker found." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No cooker found."
+          }
+        }
+      }
+    },
+    "No slow cooker found" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No slow cooker found"
+          }
+        }
+      }
+    },
+    "No timer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No timer"
+          }
+        }
+      }
+    },
+    "Not supported by the cooker" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not supported by the cooker"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        }
+      }
+    },
+    "On your iPhone, join the Wi-Fi network that starts with WeMo.SlowCooker. If the iPhone says there is no internet, stay connected." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On your iPhone, join the Wi-Fi network that starts with WeMo.SlowCooker. If the iPhone says there is no internet, stay connected."
+          }
+        }
+      }
+    },
+    "Password required" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password required"
+          }
+        }
+      }
+    },
+    "Reading…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading…"
+          }
+        }
+      }
+    },
+    "Refresh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh"
+          }
+        }
+      }
+    },
+    "Resetting erases the cooker's old Wi-Fi details." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resetting erases the cooker's old Wi-Fi details."
+          }
+        }
+      }
+    },
+    "Search again" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search again"
+          }
+        }
+      }
+    },
+    "Search the manual" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search the manual"
+          }
+        }
+      }
+    },
+    "Searching…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching…"
+          }
+        }
+      }
+    },
+    "Sending command" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending command"
+          }
+        }
+      }
+    },
+    "Sending…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending…"
+          }
+        }
+      }
+    },
+    "Set timer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set timer"
+          }
+        }
+      }
+    },
+    "Set timer applies to the current heat mode. What happens when the timer ends is up to the cooker." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set timer applies to the current heat mode. What happens when the timer ends is up to the cooker."
+          }
+        }
+      }
+    },
+    "Set up cooker Wi-Fi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set up cooker Wi-Fi"
+          }
+        }
+      }
+    },
+    "Sets the cooker to %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sets the cooker to %@"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Show password" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show password"
+          }
+        }
+      }
+    },
+    "Slow Cooker" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slow Cooker"
+          }
+        }
+      }
+    },
+    "Start %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start %@"
+          }
+        }
+      }
+    },
+    "Start %@?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start %@?"
+          }
+        }
+      }
+    },
+    "Start cooking?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start cooking?"
+          }
+        }
+      }
+    },
+    "The cooker can't join %@. It needs a 2.4 GHz network that uses WPA2." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cooker can't join %@. It needs a 2.4 GHz network that uses WPA2."
+          }
+        }
+      }
+    },
+    "The cooker couldn't join %@. Check the password and try again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cooker couldn't join %@. Check the password and try again."
+          }
+        }
+      }
+    },
+    "The cooker didn't answer. Check that this iPhone is on the WeMo.SlowCooker network, then try again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cooker didn't answer. Check that this iPhone is on the WeMo.SlowCooker network, then try again."
+          }
+        }
+      }
+    },
+    "The cooker didn't confirm the change. Please check the cooker itself." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cooker didn't confirm the change. Please check the cooker itself."
+          }
+        }
+      }
+    },
+    "The cooker didn't see any Wi-Fi networks. Move it closer to your router and refresh." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cooker didn't see any Wi-Fi networks. Move it closer to your router and refresh."
+          }
+        }
+      }
+    },
+    "The cooker is on %@, but the timer wasn't confirmed. Please check it." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cooker is on %@, but the timer wasn't confirmed. Please check it."
+          }
+        }
+      }
+    },
+    "The cooker joined %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cooker joined %@."
+          }
+        }
+      }
+    },
+    "The cooker may still be on." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cooker may still be on."
+          }
+        }
+      }
+    },
+    "The cooker will start on %@ for %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cooker will start on %@ for %@."
+          }
+        }
+      }
+    },
+    "The cooker will start on %@ with no timer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cooker will start on %@ with no timer."
+          }
+        }
+      }
+    },
+    "The cooker's own network has no password, so anyone nearby could control it while you use it this way." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cooker's own network has no password, so anyone nearby could control it while you use it this way."
+          }
+        }
+      }
+    },
+    "This can take up to a minute." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This can take up to a minute."
+          }
+        }
+      }
+    },
+    "This clears the cooker's saved Wi-Fi. At home, use Set up cooker Wi-Fi to add it back." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This clears the cooker's saved Wi-Fi. At home, use Set up cooker Wi-Fi to add it back."
+          }
+        }
+      }
+    },
+    "This only clears the saved cooker on this phone. It does not change the cooker." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This only clears the saved cooker on this phone. It does not change the cooker."
+          }
+        }
+      }
+    },
+    "Time left" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time left"
+          }
+        }
+      }
+    },
+    "Tip" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tip"
+          }
+        }
+      }
+    },
+    "Try demo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try demo"
+          }
+        }
+      }
+    },
+    "Turns the cooker off immediately" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turns the cooker off immediately"
+          }
+        }
+      }
+    },
+    "Use a 2.4 GHz network. A guest or smart-home network is safest, because this old cooker protects the password only weakly while it's being set up." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use a 2.4 GHz network. A guest or smart-home network is safest, because this old cooker protects the password only weakly while it's being set up."
+          }
+        }
+      }
+    },
+    "Use without Wi-Fi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use without Wi-Fi"
+          }
+        }
+      }
+    },
+    "Warm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warm"
+          }
+        }
+      }
+    },
+    "Warning" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warning"
+          }
+        }
+      }
+    },
+    "Wi-Fi password" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi password"
+          }
+        }
+      }
+    },
+    "Wi-Fi passwords are 8 to 63 letters, numbers and symbols." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi passwords are 8 to 63 letters, numbers and symbols."
+          }
+        }
+      }
+    },
+    "finishes around %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "finishes around %@"
+          }
+        }
+      }
+    },
+    "last known, the cooker may still be on" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "last known, the cooker may still be on"
+          }
+        }
+      }
+    },
+    "no timer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no timer"
+          }
+        }
+      }
+    },
+    "192.168.1.42" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192.168.1.42"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
