@@ -6,7 +6,7 @@ struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        AdaptiveContainer { size, _ in
+        AdaptiveContainer { size in
             let isWide = size.width >= 700
             rootContent(isWide: isWide)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -35,24 +35,18 @@ struct ContentView: View {
     }
 }
 
-/// Lays out from the actual container size, respecting every safe-area inset
-/// (including an asymmetric trailing inset on the folded Duo). Never consults
-/// UIScreen, the device model, orientation, or idiom.
+/// Lays out from the actual container size inside the system safe area, so
+/// content stays clear of the status cluster on either edge of the Duo. Only
+/// the background extends underneath it. Never consults UIScreen, the device
+/// model, orientation, or idiom.
 struct AdaptiveContainer<Content: View>: View {
-    @ViewBuilder let content: (CGSize, EdgeInsets) -> Content
+    @ViewBuilder let content: (CGSize) -> Content
 
     var body: some View {
         GeometryReader { proxy in
-            ZStack {
-                Color(.systemGroupedBackground)
-                content(proxy.size, proxy.safeAreaInsets)
-                    .padding(.top, proxy.safeAreaInsets.top)
-                    .padding(.leading, proxy.safeAreaInsets.leading)
-                    .padding(.trailing, proxy.safeAreaInsets.trailing)
-                    .padding(.bottom, proxy.safeAreaInsets.bottom)
-            }
+            content(proxy.size)
         }
-        .ignoresSafeArea()
+        .background(Color(.systemGroupedBackground).ignoresSafeArea())
     }
 }
 

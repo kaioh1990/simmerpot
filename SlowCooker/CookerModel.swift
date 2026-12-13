@@ -302,7 +302,7 @@ final class CookerModel {
         } catch {
             guard generation == commandGeneration, identity == clientIdentity, pendingCommand == nil else { return }
             if !isDemo {
-                errorText = "Couldn't read from the cooker. It may still be on."
+                errorText = "Couldn't read from the cooker."
                 if phase == .connected { phase = .unreachable }
             }
         }

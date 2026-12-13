@@ -28,16 +28,19 @@ struct MainScreen: View {
                         StatusDialView()
                             .frame(maxWidth: .infinity)
                     }
+                    .defaultScrollAnchor(.center, for: .alignment)
                     ScrollView {
                         ControlsView()
                             .frame(maxWidth: .infinity)
                     }
+                    .defaultScrollAnchor(.center, for: .alignment)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 ScrollView {
-                    VStack(spacing: 24) {
+                    VStack(spacing: 20) {
                         StatusDialView()
+                            .frame(maxWidth: 240)
                         ControlsView()
                     }
                     .padding(.vertical, 8)
@@ -119,8 +122,9 @@ private struct DialPlaceholder: View {
                     .foregroundStyle(.secondary)
             }
         }
+        .padding(7)
         .aspectRatio(1, contentMode: .fit)
-        .frame(maxWidth: 360)
+        .frame(maxWidth: 380)
     }
 }
 
@@ -190,6 +194,7 @@ private struct Dial: View {
             .padding(ringWidth * 2)
             .multilineTextAlignment(.center)
         }
+        .padding(ringWidth / 2)
         .aspectRatio(1, contentMode: .fit)
         .frame(maxWidth: 380)
         .opacity(stale ? 0.45 : 1)
@@ -314,10 +319,7 @@ struct ControlsView: View {
     }
 
     private var heatGrid: some View {
-        LazyVGrid(columns: [
-            GridItem(.flexible(), spacing: 12),
-            GridItem(.flexible(), spacing: 12)
-        ], spacing: 12) {
+        HStack(spacing: 12) {
             ModeButton(title: "Warm", systemImage: "thermometer.medium", color: .orange, isEnabled: canChangeMode) {
                 requestMode(.warm)
             }
@@ -438,6 +440,8 @@ private struct ModeButton: View {
                     .font(.system(.title2, design: .rounded, weight: .semibold))
                 Text(title)
                     .font(.system(.headline, design: .rounded))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 20)
