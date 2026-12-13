@@ -19,3 +19,15 @@ Compared with `danielsza/wemo_crockpot` (Home Assistant) and the `pywemo` librar
 - pywemo re-reads the state after each set because the cooker may not be ready: do the same.
 - CONFLICT: on a mode change with no new timer, wemo_crockpot sends time 0 and the Wemo app sends 1500. This app follows the Wemo app. Check on the cooker whether each one keeps or clears a running timer.
 - The README says the cooker turns itself off when its timer ends. Unverified: check before the app says so.
+
+## Wi-Fi setup
+
+Recovered from the old app and cross-checked with pywemo (MIT). Untested on the real cooker.
+
+- In setup mode the cooker runs an open network named `WeMo.SlowCooker.xxx` and answers at `10.22.22.1` (ports as above).
+- `WiFiSetup:1` at `/upnp/control/WiFiSetup1`: `GetApList` -> `ApList`; `ConnectHomeNetwork(ssid, auth, password, encrypt, channel)` -> `PairingStatus`; `GetNetworkStatus` -> `NetworkStatus` (0 trying, 1 joined, 2 password too short, 3 nearly joined); `CloseSetup`.
+- `metainfo:1` at `/upnp/control/metainfo1`: `GetMetaInfo` -> `MetaInfo` = `mac|serial|sku|firmware|...`.
+- `ApList` lines after a header line: `ssid|channel|signal|AUTH/ENCRYPTION,`.
+- Password: device key = first 6 of MAC + serial + last 6 of MAC. Salt = its first 8 characters, IV = its first 16, AES key = MD5(device key + salt). AES-128-CBC, PKCS7, Base64.
+- CONFLICT: pywemo appends two hex bytes (Base64 length, password length). The old app does that only for firmware numbers below 2319. We try with, then without.
+- This protects the password only weakly: the setup network is open and the key inputs are readable on it.

@@ -69,7 +69,7 @@ struct HTTPCookerClient: CookerClient {
 
 /// A URLSession delegate that refuses every HTTP redirect. The cooker lives on
 /// a private address; a redirect would be suspicious and is treated as an error.
-private final class RedirectRefusingDelegate: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
+final class RedirectRefusingDelegate: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
     func urlSession(
         _ session: URLSession,
         task: URLSessionTask,
