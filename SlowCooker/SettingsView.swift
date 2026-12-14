@@ -10,6 +10,8 @@ struct SettingsView: View {
     @State private var showForgetConfirmation = false
     @State private var showWiFiSetup = false
     @State private var showDirectConnection = false
+    @State private var showNotificationDenied = false
+    @AppStorage(ReminderPreferences.key) private var remindMe = false
 
     var body: some View {
         NavigationStack {
@@ -28,6 +30,15 @@ struct SettingsView: View {
                     Button("Use without Wi-Fi") { showDirectConnection = true }
                     Toggle("Demo mode", isOn: demoBinding)
                         .disabled(mayBeHeating)
+                }
+
+                Section("When the timer ends") {
+                    Toggle("Remind me", isOn: remindMeBinding)
+                    if showNotificationDenied {
+                        Text("Allow notifications for Simmerpot in Settings to get the reminder.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
                 Section {
@@ -96,6 +107,33 @@ struct SettingsView: View {
                 }
             }
         )
+    }
+
+    private var remindMeBinding: Binding<Bool> {
+        Binding(
+            get: { remindMe },
+            set: { on in setRemindMe(on) }
+        )
+    }
+
+    private func setRemindMe(_ on: Bool) {
+        if on {
+            Task {
+                let granted = await NotificationPermission.request()
+                if granted {
+                    remindMe = true
+                    AppStatus.shared.applyReminderNow()
+                    showNotificationDenied = false
+                } else {
+                    remindMe = false
+                    showNotificationDenied = true
+                }
+            }
+        } else {
+            remindMe = false
+            AppStatus.shared.cancelReminder()
+            showNotificationDenied = false
+        }
     }
 }
 

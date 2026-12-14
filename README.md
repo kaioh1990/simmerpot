@@ -22,6 +22,13 @@ your home Wi-Fi. The device protocol is documented in [PROTOCOL.md](PROTOCOL.md)
   "Learn more" links from the not-found screen and the timer card.
 - Built-in **demo mode** that simulates a cooker in memory and never touches the
   network, plus a Python fake cooker for testing against the real HTTP path.
+- A **Home Screen widget** and a **Lock Screen countdown** (Live Activity) that
+  show the last confirmed reading and its expected end time, and a local
+  **"Timer should have ended"** reminder — all honest about the fact that the
+  app never knows what the cooker does when its timer ends.
+- **Siri and Shortcuts**: "Check Slow Cooker" (read only) and "Turn Off Slow
+  Cooker" (only reports Off once a reading confirms it). No Siri action starts
+  heat.
 
 ## Build
 
@@ -60,7 +67,8 @@ typo in a chapter fails the tests.
 ## Privacy & App Store
 
 - `PrivacyInfo.xcprivacy`: no tracking, no collected data, and UserDefaults
-  required-reason API `CA92.1` (the saved cooker endpoint).
+  required-reason APIs `CA92.1` (the saved cooker endpoint) and `1C8F.1`
+  (the App Group status shared with the widget).
 - `Localizable.xcstrings`: every user-visible string, English only.
 - `ITSAppUsesNonExemptEncryption` is intentionally **not** set. The Wi-Fi setup
   path uses AES-128-CBC (with an MD5-derived key) to encrypt the Wi-Fi

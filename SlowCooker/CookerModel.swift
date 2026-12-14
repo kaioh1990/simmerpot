@@ -38,6 +38,19 @@ final class CookerModel {
     /// Delay between the confirmation reads after a set. 1 s in production.
     var readBackDelay: Duration = .seconds(1)
 
+    /// Receives real readings so the app can update the widget, Live Activity
+    /// and timer reminder. Nil (the default) means no-op. Only called for
+    /// actual readings from a real cooker (polls and confirmed reads), never
+    /// for demo mode, failed reads, or a mode that was requested but not
+    /// confirmed.
+    var statusObserver: (any CookerStatusObserving)?
+
+    /// Builds a client for a verified endpoint. Injectable in tests so the
+    /// Siri connection path can be exercised without a network.
+    var makeClient: (CookerEndpoint) -> any CookerClient = { endpoint in
+        HTTPCookerClient(host: endpoint.host, port: endpoint.port)
+    }
+
     private var discovery: any CookerDiscovering = CookerDiscovery()
     private var client: (any CookerClient)?
     private var discoveryTask: Task<Void, Never>?
@@ -84,6 +97,12 @@ final class CookerModel {
         didStart = true
         // During unit tests the host app must not go scanning the network.
         if isRunningTests { return }
+        // Siri may already have connected to the real cooker before the UI
+        // appeared. Keep that connection: starting over would drop its command.
+        if hasRealConnection {
+            restartPollingIfNeeded()
+            return
+        }
         beginDiscovery(useSaved: true)
     }
 
@@ -179,10 +198,17 @@ final class CookerModel {
     }
 
     private func applyDiscoveryResult(_ found: CookerEndpoint) {
+        adoptEndpoint(found, refresh: true)
+    }
+
+    /// Adopts a verified endpoint as the current cooker. Used by discovery and
+    /// by the Siri path (which needs the same safety invariants but manages its
+    /// own first read).
+    private func adoptEndpoint(_ found: CookerEndpoint, refresh: Bool) {
         commandGeneration += 1
         endpoint = found
         isDemo = false
-        client = HTTPCookerClient(host: found.host, port: found.port)
+        client = makeClient(found)
         clientIdentity &+= 1
         phase = .connected
         state = nil
@@ -192,7 +218,9 @@ final class CookerModel {
         commandErrorText = nil
         isSearchingAgain = false
         searchAgainMessage = nil
-        Task { await self.refresh() }
+        if refresh {
+            Task { await self.refresh() }
+        }
         restartPollingIfNeeded()
     }
 
@@ -304,6 +332,7 @@ final class CookerModel {
         isSearchingAgain = false
         searchAgainMessage = nil
         phase = .notFound
+        statusObserver?.cookerForgotten()
     }
 
     func enterDemo() {
@@ -386,6 +415,9 @@ final class CookerModel {
             lastReadDate = Date()
             if phase == .unreachable { phase = .connected }
             errorText = nil
+            if !isDemo {
+                reportCurrentReading()
+            }
         } catch {
             guard generation == commandGeneration, identity == clientIdentity, pendingCommand == nil else { return }
             if !isDemo {
@@ -502,6 +534,9 @@ final class CookerModel {
                     errorText = nil
                     commandErrorText = nil
                     pendingCommand = nil
+                    if !isDemo {
+                        reportCurrentReading()
+                    }
                     return
                 }
             } catch {
@@ -522,6 +557,7 @@ final class CookerModel {
         if anyRead, let lastRead {
             // The reads succeeded but show something else: display that real
             // reading and say the change was not confirmed.
+            if !isDemo { reportCurrentReading() }
             if lastRead.mode == mode, let requestedTimer, (1...1425).contains(requestedTimer) {
                 commandErrorText = String(localized: "The cooker is on \(lastRead.mode.displayName), but the timer wasn't confirmed. Please check it.")
             } else {
@@ -542,6 +578,67 @@ final class CookerModel {
             }
         }
         return true
+    }
+
+    // MARK: - Shared status & Siri
+
+    private func currentStatus() -> CookerStatus? {
+        guard let state, let lastReadDate else { return nil }
+        let timerEnd = state.minutesLeft.map { lastReadDate.addingTimeInterval(Double($0) * 60) }
+        return CookerStatus(
+            mode: state.mode.rawValue,
+            timerEnd: timerEnd,
+            readDate: lastReadDate,
+            cookerName: endpoint?.name ?? ""
+        )
+    }
+
+    private func reportCurrentReading() {
+        guard let status = currentStatus() else { return }
+        statusObserver?.cookerDidRead(status)
+    }
+
+    enum SiriConnection: Equatable {
+        case ready
+        case noSavedCooker
+        case unreachable
+    }
+
+    private var hasRealConnection: Bool { !isDemo && endpoint != nil && client != nil }
+
+    /// The current state, but only if it was really read at or after `date` and
+    /// no command is still waiting to be confirmed. Siri must never read out an
+    /// older state as if it were current.
+    func stateRead(since date: Date) -> CookerState? {
+        guard !isDemo, pendingCommand == nil, let lastReadDate, lastReadDate >= date else { return nil }
+        return state
+    }
+
+    /// Connects to the real cooker for a Siri/Shortcut request. It never scans the /24 and never
+    /// disturbs an existing foreground connection: an already-connected real
+    /// cooker is used as-is, while a background launch (or demo mode) verifies
+    /// the saved cooker first. In demo mode this connects to the saved REAL
+    /// cooker, never the demo cooker.
+    func prepareForSiri() async -> SiriConnection {
+        if hasRealConnection { return .ready }
+        guard let saved = discovery.savedEndpoint() else { return .noSavedCooker }
+        let verified = await discovery.verify(saved)
+        // The app may have connected by itself while the cooker was answering.
+        if hasRealConnection { return .ready }
+        // Forgotten in the meantime: respect that.
+        guard discovery.savedEndpoint() != nil else { return .noSavedCooker }
+        guard let verified else { return .unreachable }
+
+        // Stop any search still running, so its late result can't replace this
+        // connection in the middle of a command.
+        discoveryGeneration += 1
+        discoveryTask?.cancel()
+        discoveryTask = nil
+        inFlightSetTask?.cancel()
+        inFlightSetTask = nil
+        discovery.save(verified)
+        adoptEndpoint(verified, refresh: false)
+        return .ready
     }
 
     // MARK: - Testing hook

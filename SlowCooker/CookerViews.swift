@@ -199,7 +199,7 @@ private struct Dial: View {
                 }
 
                 if let finishTime {
-                    Text("Finishes around \(finishTime)")
+                    Text("Timer ends around \(finishTime)")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

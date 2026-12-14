@@ -34,9 +34,16 @@ struct ContentView: View {
                 }
         }
         .task { model.start() }
-        .onAppear { model.setSceneActive(true) }
+        .onAppear {
+            // Siri can start the app in the background: don't poll then.
+            let active = scenePhase == .active
+            model.setSceneActive(active)
+            AppStatus.shared.isForeground = active
+        }
         .onChange(of: scenePhase) { _, newPhase in
-            model.setSceneActive(newPhase == .active)
+            let active = newPhase == .active
+            model.setSceneActive(active)
+            AppStatus.shared.isForeground = active
         }
         .sheet(isPresented: $showWiFiSetup) {
             WiFiSetupView { model.rescan() }

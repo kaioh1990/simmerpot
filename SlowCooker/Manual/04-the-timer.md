@@ -10,3 +10,5 @@ Set timer applies to the heat mode the cooker is on now.
 After any change, the app reads the cooker back and shows the new state only when the cooker confirms it.
 
 > Warning: Check what your cooker does when its timer ends before relying on it.
+
+Turn on the reminder in Settings to get a notification when the timer should have ended. The app then tells you to check the cooker, because it cannot know what the cooker does at that point.

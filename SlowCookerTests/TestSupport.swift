@@ -118,11 +118,13 @@ final class MockDiscovery: CookerDiscovering, @unchecked Sendable {
     private var scanGate: Gate?
     private var probeResult: CookerEndpoint?
     private var probeGate: Gate?
+    private var saved: CookerEndpoint?
+    private var verifyResult: CookerEndpoint?
 
-    func savedEndpoint() -> CookerEndpoint? { nil }
-    func save(_ endpoint: CookerEndpoint) {}
+    func savedEndpoint() -> CookerEndpoint? { lock.withLock { saved } }
+    func save(_ endpoint: CookerEndpoint) { lock.withLock { saved = endpoint } }
 
-    func verify(_ endpoint: CookerEndpoint) async -> CookerEndpoint? { nil }
+    func verify(_ endpoint: CookerEndpoint) async -> CookerEndpoint? { lock.withLock { verifyResult } }
 
     func probe(host: String, port: Int) async -> CookerEndpoint? {
         let gate = lock.withLock { probeGate }
@@ -150,5 +152,13 @@ final class MockDiscovery: CookerDiscovering, @unchecked Sendable {
 
     func setProbeGate(_ gate: Gate?) {
         lock.withLock { probeGate = gate }
+    }
+
+    func setSaved(_ endpoint: CookerEndpoint?) {
+        lock.withLock { saved = endpoint }
+    }
+
+    func setVerifyResult(_ endpoint: CookerEndpoint?) {
+        lock.withLock { verifyResult = endpoint }
     }
 }

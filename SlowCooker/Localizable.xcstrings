@@ -21,6 +21,16 @@
         }
       }
     },
+    "192.168.1.42" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192.168.1.42"
+          }
+        }
+      }
+    },
     "About" : {
       "localizations" : {
         "en" : {
@@ -51,6 +61,16 @@
         }
       }
     },
+    "Allow notifications for Simmerpot in Settings to get the reminder." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow notifications for Simmerpot in Settings to get the reminder."
+          }
+        }
+      }
+    },
     "An independent app. Not affiliated with or endorsed by Belkin, Wemo, Crock-Pot or their owners. Those names belong to their owners and are used only to say what the app works with." : {
       "localizations" : {
         "en" : {
@@ -67,6 +87,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Check Slow Cooker" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Slow Cooker"
+          }
+        }
+      }
+    },
+    "Check your slow cooker. It may still be hot." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your slow cooker. It may still be hot."
           }
         }
       }
@@ -301,12 +341,22 @@
         }
       }
     },
-    "Finishes around %@" : {
+    "Timer ends around %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finishes around %@"
+            "value" : "Timer ends around %@"
+          }
+        }
+      }
+    },
+    "finishes around %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "finishes around %@"
           }
         }
       }
@@ -381,6 +431,37 @@
         }
       }
     },
+    "I couldn't confirm it's off. Check the cooker itself." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I couldn't confirm it's off. Check the cooker itself."
+          }
+        }
+      }
+    },
+    "I couldn't reach the slow cooker. It may still be on. Check the cooker itself." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I couldn't reach the slow cooker. It may still be on. Check the cooker itself."
+          }
+        }
+      }
+    },
+    "I couldn't read the slow cooker. Check the cooker itself." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I couldn't read the slow cooker. Check the cooker itself."
+          }
+        }
+      }
+    },
     "If the cooker's Wi-Fi light is flashing amber, set up its Wi-Fi." : {
       "localizations" : {
         "en" : {
@@ -447,6 +528,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Last known"
+          }
+        }
+      }
+    },
+    "last known, the cooker may still be on" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "last known, the cooker may still be on"
           }
         }
       }
@@ -591,6 +682,16 @@
         }
       }
     },
+    "no timer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no timer"
+          }
+        }
+      }
+    },
     "Not supported by the cooker" : {
       "localizations" : {
         "en" : {
@@ -621,6 +722,16 @@
         }
       }
     },
+    "Open Simmerpot to connect your slow cooker first." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Simmerpot to connect your slow cooker first."
+          }
+        }
+      }
+    },
     "Password required" : {
       "localizations" : {
         "en" : {
@@ -647,6 +758,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Refresh"
+          }
+        }
+      }
+    },
+    "Remind me" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remind me"
           }
         }
       }
@@ -921,6 +1042,46 @@
         }
       }
     },
+    "The slow cooker is idle." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The slow cooker is idle."
+          }
+        }
+      }
+    },
+    "The slow cooker is off." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The slow cooker is off."
+          }
+        }
+      }
+    },
+    "The slow cooker is on %@ with no timer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The slow cooker is on %@ with no timer."
+          }
+        }
+      }
+    },
+    "The slow cooker is on %@, %@ left." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The slow cooker is on %@, %@ left."
+          }
+        }
+      }
+    },
     "This can take up to a minute." : {
       "localizations" : {
         "en" : {
@@ -961,6 +1122,16 @@
         }
       }
     },
+    "Timer should have ended" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timer should have ended"
+          }
+        }
+      }
+    },
     "Tip" : {
       "localizations" : {
         "en" : {
@@ -977,6 +1148,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Try demo"
+          }
+        }
+      }
+    },
+    "Turn Off Slow Cooker" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn Off Slow Cooker"
           }
         }
       }
@@ -1031,6 +1212,16 @@
         }
       }
     },
+    "When the timer ends" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When the timer ends"
+          }
+        }
+      }
+    },
     "Wi-Fi password" : {
       "localizations" : {
         "en" : {
@@ -1047,46 +1238,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wi-Fi passwords are 8 to 63 letters, numbers and symbols."
-          }
-        }
-      }
-    },
-    "finishes around %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "finishes around %@"
-          }
-        }
-      }
-    },
-    "last known, the cooker may still be on" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "last known, the cooker may still be on"
-          }
-        }
-      }
-    },
-    "no timer" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "no timer"
-          }
-        }
-      }
-    },
-    "192.168.1.42" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "192.168.1.42"
           }
         }
       }
