@@ -79,7 +79,7 @@ final class ManualParserTests: XCTestCase {
 
     func testEveryChapterLoads() {
         let chapters = sourceChapters()
-        XCTAssertEqual(chapters.count, 12, "All twelve bundled chapters must load")
+        XCTAssertEqual(chapters.count, 13, "All thirteen bundled chapters must load")
 
         let titles = Set(chapters.map(\.title))
         XCTAssertEqual(titles, Set([
@@ -95,6 +95,7 @@ final class ManualParserTests: XCTestCase {
             "Safety",
             "Privacy",
             "Widget, Lock Screen and Siri",
+            "Apple Watch",
         ]))
     }
 

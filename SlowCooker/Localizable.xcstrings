@@ -902,6 +902,16 @@
         }
       }
     },
+    "Simmerpot didn't understand that request." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simmerpot didn't understand that request."
+          }
+        }
+      }
+    },
     "Start %@" : {
       "localizations" : {
         "en" : {

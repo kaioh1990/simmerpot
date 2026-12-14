@@ -29,6 +29,9 @@ your home Wi-Fi. The device protocol is documented in [PROTOCOL.md](PROTOCOL.md)
 - **Siri and Shortcuts**: "Check Slow Cooker" (read only) and "Turn Off Slow
   Cooker" (only reports Off once a reading confirms it). No Siri action starts
   heat.
+- An **Apple Watch app** that shows the last confirmed reading and sets Warm,
+  Low or High (each with an explicit timer step) or turns the cooker off — via
+  the iPhone, or directly on home Wi-Fi.
 
 ## Build
 

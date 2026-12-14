@@ -8,6 +8,11 @@
 
 /* Begin PBXBuildFile section */
 		A1B2C3D40000000000000027 /* SimmerpotWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1B2C3D4000000000000001D /* SimmerpotWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C1D2E3F4000000000000000B /* SimmerpotWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C1D2E3F40000000000000001 /* SimmerpotWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C1D2E3F40000000000000014 /* CookerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D2E3F40000000000000010 /* CookerProtocol.swift */; };
+		C1D2E3F40000000000000015 /* CookerClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D2E3F40000000000000011 /* CookerClient.swift */; };
+		C1D2E3F40000000000000016 /* TimeLeftText.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D2E3F40000000000000012 /* TimeLeftText.swift */; };
+		C1D2E3F40000000000000017 /* WatchMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D2E3F40000000000000013 /* WatchMessages.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -25,6 +30,13 @@
 			remoteGlobalIDString = A1B2C3D4000000000000001E;
 			remoteInfo = SimmerpotWidgets;
 		};
+		C1D2E3F4000000000000000C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1B2C3D40000000000000011 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C1D2E3F40000000000000003;
+			remoteInfo = SimmerpotWatch;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -39,12 +51,28 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C1D2E3F4000000000000000A /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				C1D2E3F4000000000000000B /* SimmerpotWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A1B2C3D40000000000000005 /* SlowCooker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SlowCooker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1B2C3D40000000000000006 /* SlowCookerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SlowCookerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1B2C3D4000000000000001D /* SimmerpotWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SimmerpotWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1D2E3F40000000000000001 /* SimmerpotWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SimmerpotWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1D2E3F40000000000000010 /* CookerProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlowCooker/CookerProtocol.swift; sourceTree = SOURCE_ROOT; };
+		C1D2E3F40000000000000011 /* CookerClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlowCooker/CookerClient.swift; sourceTree = SOURCE_ROOT; };
+		C1D2E3F40000000000000012 /* TimeLeftText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/TimeLeftText.swift; sourceTree = SOURCE_ROOT; };
+		C1D2E3F40000000000000013 /* WatchMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/WatchMessages.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -92,6 +120,17 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		C1D2E3F40000000000000002 /* SimmerpotWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = SimmerpotWatch;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -116,6 +155,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C1D2E3F40000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -125,6 +171,7 @@
 				A1B2C3D40000000000000001 /* SlowCooker */,
 				A1B2C3D40000000000000002 /* SlowCookerTests */,
 				A1B2C3D4000000000000001B /* SimmerpotWidgets */,
+				C1D2E3F40000000000000002 /* SimmerpotWatch */,
 				A1B2C3D4000000000000001C /* Shared */,
 				A1B2C3D40000000000000004 /* Products */,
 			);
@@ -136,6 +183,7 @@
 				A1B2C3D40000000000000005 /* SlowCooker.app */,
 				A1B2C3D40000000000000006 /* SlowCookerTests.xctest */,
 				A1B2C3D4000000000000001D /* SimmerpotWidgets.appex */,
+				C1D2E3F40000000000000001 /* SimmerpotWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -151,11 +199,13 @@
 				A1B2C3D4000000000000000A /* Frameworks */,
 				A1B2C3D4000000000000000B /* Resources */,
 				A1B2C3D40000000000000028 /* Embed Foundation Extensions */,
+				C1D2E3F4000000000000000A /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				A1B2C3D40000000000000025 /* PBXTargetDependency */,
+				C1D2E3F4000000000000000D /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A1B2C3D40000000000000001 /* SlowCooker */,
@@ -214,6 +264,28 @@
 			productReference = A1B2C3D4000000000000001D /* SimmerpotWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		C1D2E3F40000000000000003 /* SimmerpotWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C1D2E3F40000000000000004 /* Build configuration list for PBXNativeTarget "SimmerpotWatch" */;
+			buildPhases = (
+				C1D2E3F40000000000000007 /* Sources */,
+				C1D2E3F40000000000000008 /* Frameworks */,
+				C1D2E3F40000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C1D2E3F40000000000000002 /* SimmerpotWatch */,
+			);
+			name = SimmerpotWatch;
+			packageProductDependencies = (
+			);
+			productName = SimmerpotWatch;
+			productReference = C1D2E3F40000000000000001 /* SimmerpotWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -232,6 +304,9 @@
 						TestTargetID = A1B2C3D40000000000000007;
 					};
 					A1B2C3D4000000000000001E = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					C1D2E3F40000000000000003 = {
 						CreatedOnToolsVersion = 16.0;
 					};
 				};
@@ -253,6 +328,7 @@
 				A1B2C3D40000000000000007 /* SlowCooker */,
 				A1B2C3D40000000000000008 /* SlowCookerTests */,
 				A1B2C3D4000000000000001E /* SimmerpotWidgets */,
+				C1D2E3F40000000000000003 /* SimmerpotWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -273,6 +349,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A1B2C3D40000000000000021 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1D2E3F40000000000000009 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -303,6 +386,17 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C1D2E3F40000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1D2E3F40000000000000014 /* CookerProtocol.swift in Sources */,
+				C1D2E3F40000000000000015 /* CookerClient.swift in Sources */,
+				C1D2E3F40000000000000016 /* TimeLeftText.swift in Sources */,
+				C1D2E3F40000000000000017 /* WatchMessages.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -315,6 +409,11 @@
 			isa = PBXTargetDependency;
 			target = A1B2C3D4000000000000001E /* SimmerpotWidgets */;
 			targetProxy = A1B2C3D40000000000000026 /* PBXContainerItemProxy */;
+		};
+		C1D2E3F4000000000000000D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C1D2E3F40000000000000003 /* SimmerpotWatch */;
+			targetProxy = C1D2E3F4000000000000000C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -501,6 +600,62 @@
 			};
 			name = Release;
 		};
+		C1D2E3F40000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = 9QP5427NJJ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Simmerpot;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Simmerpot talks to your slow cooker on your home network.";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.kaioh.simmerpot;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kaioh.simmerpot.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		C1D2E3F40000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = 9QP5427NJJ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Simmerpot;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Simmerpot talks to your slow cooker on your home network.";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.kaioh.simmerpot;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kaioh.simmerpot.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -527,6 +682,15 @@
 			buildConfigurations = (
 				A1B2C3D40000000000000023 /* Debug */,
 				A1B2C3D40000000000000024 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C1D2E3F40000000000000004 /* Build configuration list for PBXNativeTarget "SimmerpotWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C1D2E3F40000000000000005 /* Debug */,
+				C1D2E3F40000000000000006 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

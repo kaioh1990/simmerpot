@@ -12,6 +12,7 @@ struct SlowCookerApp: App {
         UNUserNotificationCenter.current().delegate = UNNotificationScheduler.shared
         _model = State(initialValue: model)
         AppDependencyManager.shared.add(dependency: model)
+        WatchRelay.shared.activate()
     }
 
     var body: some Scene {

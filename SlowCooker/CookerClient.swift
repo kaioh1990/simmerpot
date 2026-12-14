@@ -89,37 +89,35 @@ final class DemoCookerClient: CookerClient, @unchecked Sendable {
     private var timerEndsAt: Date?
 
     func state() async throws -> CookerState {
-        lock.lock()
-        defer { lock.unlock() }
-
-        var remaining: Int?
-        if mode != .off, let end = timerEndsAt {
-            let minutes = Int(ceil(end.timeIntervalSinceNow / 60))
-            if (1...1425).contains(minutes) {
-                remaining = minutes
+        lock.withLock {
+            var remaining: Int?
+            if mode != .off, let end = timerEndsAt {
+                let minutes = Int(ceil(end.timeIntervalSinceNow / 60))
+                if (1...1425).contains(minutes) {
+                    remaining = minutes
+                }
             }
+            return CookerState(mode: mode, minutesLeft: remaining, cookedTime: 0)
         }
-        return CookerState(mode: mode, minutesLeft: remaining, cookedTime: 0)
     }
 
     func set(mode: CookMode, minutes: Int) async throws {
-        lock.lock()
-        defer { lock.unlock() }
+        lock.withLock {
+            if mode == .off {
+                self.mode = .off
+                timerEndsAt = nil
+                return
+            }
 
-        if mode == .off {
-            self.mode = .off
-            timerEndsAt = nil
-            return
-        }
-
-        self.mode = mode
-        if (1...1425).contains(minutes) {
-            timerEndsAt = Date().addingTimeInterval(Double(minutes) * 60)
-        } else if minutes == 1500 {
-            // 1500 sentinel: change the mode and leave a running timer alone.
-            // Starting from Off there is no timer to keep, so none is set.
-        } else {
-            timerEndsAt = nil
+            self.mode = mode
+            if (1...1425).contains(minutes) {
+                timerEndsAt = Date().addingTimeInterval(Double(minutes) * 60)
+            } else if minutes == 1500 {
+                // 1500 sentinel: change the mode and leave a running timer alone.
+                // Starting from Off there is no timer to keep, so none is set.
+            } else {
+                timerEndsAt = nil
+            }
         }
     }
 }

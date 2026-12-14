@@ -33,6 +33,7 @@ final class StringClaimsTests: XCTestCase {
         let files = [
             "SlowCooker/Localizable.xcstrings",
             "SimmerpotWidgets/Localizable.xcstrings",
+            "SimmerpotWatch/Localizable.xcstrings",
         ]
         let keys = files.flatMap(catalogKeys)
         XCTAssertFalse(keys.isEmpty, "String catalogs should be found and non-empty")
