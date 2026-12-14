@@ -103,7 +103,7 @@ struct AboutView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Slow Cooker")
+                Text("Simmerpot")
                     .font(.title.bold())
                 Text(versionText)
                     .font(.subheadline)

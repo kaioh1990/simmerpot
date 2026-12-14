@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fake Belkin WeMo Crock-Pot for testing the Slow Cooker app.
+"""Fake Belkin WeMo Crock-Pot for testing the Simmerpot app.
 
 Binds to 127.0.0.1 (port 49153 by default) and serves setup.xml plus the two
 SOAP actions described in PROTOCOL.md. Python standard library only.

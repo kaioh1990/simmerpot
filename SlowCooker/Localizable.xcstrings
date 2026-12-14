@@ -41,12 +41,12 @@
         }
       }
     },
-    "Allow Local Network access for Slow Cooker in Settings." : {
+    "Allow Local Network access for Simmerpot in Settings." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Allow Local Network access for Slow Cooker in Settings."
+            "value" : "Allow Local Network access for Simmerpot in Settings."
           }
         }
       }
@@ -771,12 +771,12 @@
         }
       }
     },
-    "Slow Cooker" : {
+    "Simmerpot" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slow Cooker"
+            "value" : "Simmerpot"
           }
         }
       }

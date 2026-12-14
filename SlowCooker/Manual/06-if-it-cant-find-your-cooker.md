@@ -4,7 +4,7 @@ Try these checks.
 
 - Make sure the cooker is plugged in.
 - Join the same home Wi-Fi network as the cooker.
-- Allow Local Network access for Slow Cooker in Settings.
+- Allow Local Network access for Simmerpot in Settings.
 
 The cooker's Wi-Fi light also helps.
 

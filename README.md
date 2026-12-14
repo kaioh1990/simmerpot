@@ -1,4 +1,7 @@
-# Slow Cooker
+# Simmerpot
+
+The Xcode project, target and source folder are still called `SlowCooker`; only the
+name people see and the bundle ID (`com.kaioh.simmerpot`) changed.
 
 A small native iPhone app that controls a Belkin WeMo Crock-Pot slow cooker over
 your home Wi-Fi. The device protocol is documented in [PROTOCOL.md](PROTOCOL.md).

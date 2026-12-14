@@ -1,6 +1,6 @@
 # Getting started
 
-Slow Cooker controls a Belkin WeMo Crock-Pot slow cooker from your iPhone or iPad.
+Simmerpot controls a Belkin WeMo Crock-Pot slow cooker from your iPhone or iPad.
 
 It shows the cooker's state and lets you set Warm, Low or High, or set it to Off.
 

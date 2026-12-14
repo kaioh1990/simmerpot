@@ -175,7 +175,7 @@ struct NotFoundView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     TipRow(text: "Make sure the cooker is plugged in.")
                     TipRow(text: "Join the same home Wi-Fi network as the cooker.")
-                    TipRow(text: "Allow Local Network access for Slow Cooker in Settings.")
+                    TipRow(text: "Allow Local Network access for Simmerpot in Settings.")
                     TipRow(text: "If the cooker's Wi-Fi light is flashing amber, set up its Wi-Fi.")
                 }
 
