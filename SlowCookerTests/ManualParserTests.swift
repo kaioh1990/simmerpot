@@ -70,11 +70,31 @@ final class ManualParserTests: XCTestCase {
     // MARK: - Chapters
 
     /// Reads the real chapter files from the source folder.
-    private func sourceChapters() -> [ManualChapter] {
+    private func sourceChapterURLs() -> [URL] {
         let folder = URL(fileURLWithPath: #filePath).resolvingSymlinksInPath()
             .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("SlowCooker/Manual")
         let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
-        return ManualChapter.load(from: files.filter { $0.pathExtension == "md" })
+        return files.filter { $0.pathExtension == "md" }
+    }
+
+    private func sourceChapters() -> [ManualChapter] {
+        ManualChapter.load(from: sourceChapterURLs())
+    }
+
+    func testFilteringDropsDirectConnectionChapterWhenDisabled() {
+        let urls = ManualChapter.filteredChapterURLs(sourceChapterURLs(), includeDirectConnection: false)
+        let chapters = ManualChapter.load(from: urls)
+
+        XCTAssertEqual(chapters.count, 12)
+        XCTAssertNil(ManualChapter.chapter(id: "05-using-it-without-wifi", in: chapters))
+    }
+
+    func testFilteringKeepsAllChaptersWhenDirectConnectionIncluded() {
+        let urls = ManualChapter.filteredChapterURLs(sourceChapterURLs(), includeDirectConnection: true)
+        let chapters = ManualChapter.load(from: urls)
+
+        XCTAssertEqual(chapters.count, 13)
+        XCTAssertNotNil(ManualChapter.chapter(id: "05-using-it-without-wifi", in: chapters))
     }
 
     func testEveryChapterLoads() {

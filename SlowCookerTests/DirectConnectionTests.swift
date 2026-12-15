@@ -4,9 +4,10 @@ import XCTest
 @MainActor
 final class DirectConnectionTests: XCTestCase {
 
-    private func makeModel() -> CookerModel {
+    private func makeModel(directConnectionEnabled: Bool = true) -> CookerModel {
         let model = CookerModel()
         model.readBackDelay = .milliseconds(5)
+        model.directConnectionEnabled = directConnectionEnabled
         return model
     }
 
@@ -82,6 +83,53 @@ final class DirectConnectionTests: XCTestCase {
         XCTAssertFalse(result, "A superseded direct probe must not apply its result")
         XCTAssertTrue(model.isDemo)
         XCTAssertNil(model.endpoint)
+    }
+
+    // MARK: - Disabled direct connection
+
+    func testDisabledLaunchDiscoveryNeverProbesSetupHost() async {
+        let discovery = MockDiscovery()
+        discovery.setProbeResult(directEndpoint())
+        let model = makeModel(directConnectionEnabled: false)
+        model.attachForTesting(MockCookerClient(), discovery: discovery)
+
+        // `exitDemo` re-enters discovery with the saved-cooker (launch) path.
+        model.enterDemo()
+        model.exitDemo()
+        try? await Task.sleep(for: .milliseconds(50))
+
+        XCTAssertEqual(discovery.setupHostProbeCallCount, 0)
+        XCTAssertNil(model.endpoint)
+        XCTAssertEqual(model.phase, .notFound)
+    }
+
+    func testEnabledLaunchDiscoveryProbesSetupHost() async {
+        let discovery = MockDiscovery()
+        discovery.setProbeResult(nil)
+        let model = makeModel(directConnectionEnabled: true)
+        model.attachForTesting(MockCookerClient(), discovery: discovery)
+
+        model.enterDemo()
+        model.exitDemo()
+        try? await Task.sleep(for: .milliseconds(50))
+
+        XCTAssertEqual(discovery.setupHostProbeCallCount, 1)
+    }
+
+    func testConnectDirectReturnsFalseWhenDisabled() async {
+        let discovery = MockDiscovery()
+        discovery.setProbeResult(directEndpoint())
+        let model = makeModel(directConnectionEnabled: false)
+        model.attachForTesting(MockCookerClient(), discovery: discovery)
+        model.forgetCooker()
+
+        let ok = await model.connectDirect()
+
+        XCTAssertFalse(ok)
+        XCTAssertNil(model.endpoint)
+        XCTAssertEqual(model.phase, .notFound)
+        XCTAssertNil(model.errorText)
+        XCTAssertEqual(discovery.setupHostProbeCallCount, 0)
     }
 
     // MARK: - The saved home cooker is never overwritten

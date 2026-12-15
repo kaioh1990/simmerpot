@@ -21,8 +21,26 @@ struct ManualChapter: Identifiable, Hashable {
     /// Loads every `NN-title.md` chapter bundled with the app, in filename
     /// order. Chapters that can't be read or parsed are skipped, so a broken
     /// file can never crash the manual screen.
-    static func loadAll(bundle: Bundle = .main) -> [ManualChapter] {
-        load(from: chapterURLs(bundle: bundle))
+    static func loadAll(
+        bundle: Bundle = .main,
+        includeDirectConnection: Bool = Features.directConnection
+    ) -> [ManualChapter] {
+        load(from: filteredChapterURLs(
+            chapterURLs(bundle: bundle),
+            includeDirectConnection: includeDirectConnection
+        ))
+    }
+
+    /// Drops the "Using it without Wi-Fi" chapter when the direct connection
+    /// feature is hidden. The chapter file stays in the bundle.
+    static func filteredChapterURLs(
+        _ urls: [URL],
+        includeDirectConnection: Bool
+    ) -> [URL] {
+        guard !includeDirectConnection else { return urls }
+        return urls.filter {
+            $0.deletingPathExtension().lastPathComponent != "05-using-it-without-wifi"
+        }
     }
 
     static func load(from urls: [URL]) -> [ManualChapter] {

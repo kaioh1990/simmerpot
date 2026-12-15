@@ -60,7 +60,10 @@ struct ContentView: View {
                 )
             }
         }
-        .sheet(isPresented: $showDirectConnection) {
+        .sheet(isPresented: Binding(
+            get: { Features.directConnection && showDirectConnection },
+            set: { showDirectConnection = $0 }
+        )) {
             DirectConnectionView()
         }
         .sheet(isPresented: $showSettings) {
@@ -225,10 +228,12 @@ struct NotFoundView: View {
                 }
                 .buttonStyle(.bordered)
 
-                Button("Use without Wi-Fi") {
-                    onUseWithoutWiFi()
+                if Features.directConnection {
+                    Button("Use without Wi-Fi") {
+                        onUseWithoutWiFi()
+                    }
+                    .buttonStyle(.bordered)
                 }
-                .buttonStyle(.bordered)
 
                 Button("Set up cooker Wi-Fi") {
                     onSetUpWiFi()

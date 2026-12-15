@@ -38,6 +38,9 @@ final class CookerModel {
     /// Delay between the confirmation reads after a set. 1 s in production.
     var readBackDelay: Duration = .seconds(1)
 
+    /// Whether the "Use without Wi-Fi" (direct connection) flow is available.
+    var directConnectionEnabled: Bool = Features.directConnection
+
     /// Receives real readings so the app can update the widget, Live Activity
     /// and timer reminder. Nil (the default) means no-op. Only called for
     /// actual readings from a real cooker (polls and confirmed reads), never
@@ -177,7 +180,7 @@ final class CookerModel {
             // On launch, if the saved home cooker didn't answer, the phone may
             // be on the cooker's own setup network. Try the fixed setup address
             // once (short timeout) before walking the surrounding /24.
-            if useSaved {
+            if useSaved, self.directConnectionEnabled {
                 if let direct = await self.discovery.probeSetupHost() {
                     guard generation == self.discoveryGeneration, !Task.isCancelled else { return }
                     self.applyDiscoveryResult(direct)
@@ -275,6 +278,7 @@ final class CookerModel {
     /// newer command. A direct endpoint is never persisted, so the saved home
     /// cooker is not overwritten.
     func connectDirect() async -> Bool {
+        guard directConnectionEnabled else { return false }
         discoveryGeneration += 1
         let generation = discoveryGeneration
         discoveryTask?.cancel()

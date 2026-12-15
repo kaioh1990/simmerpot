@@ -120,9 +120,17 @@ final class MockDiscovery: CookerDiscovering, @unchecked Sendable {
     private var probeGate: Gate?
     private var saved: CookerEndpoint?
     private var verifyResult: CookerEndpoint?
+    private var setupHostProbeCalls = 0
 
     func savedEndpoint() -> CookerEndpoint? { lock.withLock { saved } }
     func save(_ endpoint: CookerEndpoint) { lock.withLock { saved = endpoint } }
+
+    var setupHostProbeCallCount: Int { lock.withLock { setupHostProbeCalls } }
+
+    func probeSetupHost() async -> CookerEndpoint? {
+        lock.withLock { setupHostProbeCalls += 1 }
+        return await probe(host: WiFiSetupProtocol.setupHost, port: CookerDiscovery.ports[0])
+    }
 
     func verify(_ endpoint: CookerEndpoint) async -> CookerEndpoint? { lock.withLock { verifyResult } }
 

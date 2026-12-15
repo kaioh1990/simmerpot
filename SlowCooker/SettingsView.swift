@@ -27,7 +27,9 @@ struct SettingsView: View {
 
                 Section("Connection") {
                     Button("Set up cooker Wi-Fi") { showWiFiSetup = true }
-                    Button("Use without Wi-Fi") { showDirectConnection = true }
+                    if Features.directConnection {
+                        Button("Use without Wi-Fi") { showDirectConnection = true }
+                    }
                     Toggle("Demo mode", isOn: demoBinding)
                         .disabled(mayBeHeating)
                 }
@@ -73,7 +75,10 @@ struct SettingsView: View {
             .sheet(isPresented: $showWiFiSetup) {
                 WiFiSetupView { model.rescan() }
             }
-            .sheet(isPresented: $showDirectConnection) {
+            .sheet(isPresented: Binding(
+                get: { Features.directConnection && showDirectConnection },
+                set: { showDirectConnection = $0 }
+            )) {
                 DirectConnectionView()
             }
         }
