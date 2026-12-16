@@ -1,5 +1,5 @@
 # WeMo Crock-Pot local protocol
-Recovered from the code of the Wemo iOS app 2.0.4. Not yet confirmed against the real cooker.
+Recovered from the code of the Wemo iOS app 2.0.4. See the end for what has been confirmed on a real cooker.
 
 - Device description: `GET http://<ip>:<port>/setup.xml` (friendlyName, UDN, deviceType). Port is usually 49153; try 49152-49155. The port can change after a reboot.
 - Control: `POST http://<ip>:<port>/upnp/control/basicevent1`, headers `Content-Type: text/xml; charset="utf-8"` and `SOAPACTION: "urn:Belkin:service:basicevent:1#<Action>"`. Body is a SOAP 1.1 envelope containing `<u:Action xmlns:u="urn:Belkin:service:basicevent:1">args</u:Action>`.
@@ -22,7 +22,7 @@ Compared with `danielsza/wemo_crockpot` (Home Assistant) and the `pywemo` librar
 
 ## Wi-Fi setup
 
-Recovered from the old app and cross-checked with pywemo (MIT). Untested on the real cooker.
+Recovered from the old app and cross-checked with pywemo (MIT). Since confirmed on a real cooker; see the end.
 
 - In setup mode the cooker runs an open network named `WeMo.SlowCooker.xxx` and answers at `10.22.22.1` (ports as above).
 - `WiFiSetup:1` at `/upnp/control/WiFiSetup1`: `GetApList` -> `ApList`; `ConnectHomeNetwork(ssid, auth, password, encrypt, channel)` -> `PairingStatus`; `GetNetworkStatus` -> `NetworkStatus` (0 trying, 1 joined, 2 password too short, 3 nearly joined); `CloseSetup`.
@@ -37,4 +37,4 @@ Recovered from the old app and cross-checked with pywemo (MIT). Untested on the 
 - Wi-Fi setup through the app worked. Firmware `WeMo_WW_2.00.11423.PVT-OWRT-Jarden`. Which password format it accepted wasn't recorded.
 - `setup.xml` on port 49153, device type `urn:Belkin:device:crockpot:1`.
 - `GetCrockpotState` while off: `mode` 0, `time` 0, `cookedTime` 0, plus a `timeStamp` field. `binaryState` in `setup.xml` was 1 at the time, so don't use it as on/off.
-- Not tested yet: any set command, mode change with a timer running, timer end.
+- The owner has since used the app's normal controls on the real cooker. Not recorded: what a mode change does to a running timer, and what the cooker does when its timer ends.

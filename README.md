@@ -1,10 +1,58 @@
 # Simmerpot
 
-The Xcode project, target and source folder are still called `SlowCooker`; only the
-name people see and the bundle ID (`com.kaioh.simmerpot`) changed.
+A free iPhone, iPad and Apple Watch app that controls a Crock-Pot slow cooker
+with WeMo over your home Wi-Fi, now that Belkin's Wemo app is gone. No account,
+no cloud, nothing collected.
 
-A small native iPhone app that controls a Belkin WeMo Crock-Pot slow cooker over
-your home Wi-Fi. The device protocol is documented in [PROTOCOL.md](PROTOCOL.md).
+<p>
+<img src="docs/screenshots/cooking.png" width="260" alt="Cooking on Low with 4 h 30 min left">
+<img src="docs/screenshots/manual.png" width="260" alt="The built-in manual">
+</p>
+<img src="docs/screenshots/duo-open.png" width="540" alt="The wide layout on an open iPhone Duo">
+
+Screenshots use the built-in demo mode.
+
+## Install
+
+You need iOS 18 or later (watchOS 11 for the Watch app) and a Crock-Pot slow
+cooker with WeMo.
+
+**Sideload the IPA:** download it from the
+[latest release](https://github.com/kaioh1990/simmerpot/releases/latest) and
+install it with the sideloading tool you use. The IPA isn't signed; the tool
+signs it with your Apple account. It contains the iPhone/iPad app and widget.
+The widget needs an App Group, so it may stay empty if your tool doesn't set
+one up.
+
+**Build it yourself** (needed for the Apple Watch app), with Xcode 27:
+
+1. Open `SlowCooker.xcodeproj`.
+2. For each target, choose your own team under Signing & Capabilities.
+3. Replace `com.kaioh.simmerpot` with an ID of your own everywhere it appears:
+   the bundle IDs, the Watch app's companion ID, the App Group in both
+   `.entitlements` files, and `Shared/StatusStore.swift`.
+4. Run the `SlowCooker` scheme on your iPhone.
+
+Apps signed with a free Apple account stop opening after 7 days and need
+signing again.
+
+## Using it safely
+
+This controls a heating appliance, and it comes with no warranty. The app can't
+know what the cooker does when its timer ends, so check the cooker itself. The
+cooker has no password: never forward its port to the internet. To reach it away
+from home, use a VPN into your home network, such as Tailscale with a subnet
+router.
+
+## Not affiliated
+
+Simmerpot is not affiliated with or endorsed by Crock-Pot, Newell Brands or
+Belkin. Their names are used only to say which cookers it works with.
+
+## What it does
+
+The device protocol is documented in [PROTOCOL.md](PROTOCOL.md). The Xcode
+project, target and source folder are still called `SlowCooker`.
 
 - Read the cooker's state (Off / Idle / Warm / Low / High) and time left.
 - Set Warm / Low / High, or turn it Off.
@@ -12,11 +60,11 @@ your home Wi-Fi. The device protocol is documented in [PROTOCOL.md](PROTOCOL.md)
   choice is "No timer", or "Keep current timer" while a timer is running.
 - Finds the cooker by scanning the local /24, remembers it (UDN, name, host,
   port), and lets you type an IP address (optionally `:port`) by hand.
-- **Use without Wi-Fi** (direct connection): put the cooker on its own open
+- **Use without Wi-Fi** (direct connection, off by default; see below): put the cooker on its own open
   `WeMo.SlowCooker.xxx` network and control it with no router, for example
   camping or in a car. A direct cooker is never saved over the home cooker.
 - A **Settings** screen (gear button) with the cooker's name and address,
-  "Forget this cooker", Wi-Fi setup, direct connection, demo mode, the Manual,
+  "Forget this cooker", Wi-Fi setup, demo mode, the Manual,
   and About.
 - An in-app **Manual** with a searchable chapter list, and contextual
   "Learn more" links from the not-found screen and the timer card.
@@ -33,18 +81,20 @@ your home Wi-Fi. The device protocol is documented in [PROTOCOL.md](PROTOCOL.md)
   Low or High (each with an explicit timer step) or turns the cooker off — via
   the iPhone, or directly on home Wi-Fi.
 
-## Build
+## Build from the command line
 
-Requires Xcode 27 (iOS 18.0 SDK). No third-party packages.
+Requires Xcode 27. No third-party packages.
 
 ```sh
 xcodebuild -project SlowCooker.xcodeproj -scheme SlowCooker \
   -destination 'generic/platform=iOS Simulator' build CODE_SIGNING_ALLOWED=NO
 ```
 
-Open `SlowCooker.xcodeproj` in Xcode to run on a device or simulator.
-
 ## Direct connection (no Wi-Fi)
+
+**Off by default, and never tested on a real cooker.** Getting a cooker into
+setup mode means resetting it, which clears its home Wi-Fi. To build with it,
+add `SIMMERPOT_DIRECT_MODE` to the app target's Active Compilation Conditions.
 
 In setup mode the cooker runs its own open network (`WeMo.SlowCooker.xxx`) and
 answers at `10.22.22.1`. A phone on that network can control it with no router.
@@ -67,16 +117,10 @@ lists, and `> Tip:` / `> Warning:` callouts. A small strict parser
 (`SlowCooker/Manual/ManualParser.swift`) rejects any line it doesn't know, so a
 typo in a chapter fails the tests.
 
-## Privacy & App Store
+## Privacy
 
-- `PrivacyInfo.xcprivacy`: no tracking, no collected data, and UserDefaults
-  required-reason APIs `CA92.1` (the saved cooker endpoint) and `1C8F.1`
-  (the App Group status shared with the widget).
-- `Localizable.xcstrings`: every user-visible string, English only.
-- `ITSAppUsesNonExemptEncryption` is intentionally **not** set. The Wi-Fi setup
-  path uses AES-128-CBC (with an MD5-derived key) to encrypt the Wi-Fi
-  password for the cooker. This is a decision for the owner to make in App
-  Store Connect, not something the app pre-declares.
+`PrivacyInfo.xcprivacy` declares no tracking and no collected data. The app
+talks only to the cooker on your local network.
 
 ## Test
 
@@ -138,3 +182,7 @@ it. Set commands are never sent automatically — only from an explicit button.
 Off needs no confirmation, is always available once a cooker is known, and
 supersedes any pending command. When reads fail, the old state is greyed out as
 "Last known" with its time and a note that the cooker may still be on.
+
+## License
+
+[MIT](LICENSE)
